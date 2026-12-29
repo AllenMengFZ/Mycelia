@@ -64,8 +64,8 @@
 ## [v0.6] — 本机 COMSOL 5.4 真实有限元 (FEM) 离线自动仿真 Skill + GitHub `waico/SKAB` 真实水循环双线验证
 - **永久 COMSOL 5.4 离线有限元自动仿真 Skill（`comsol-fem-simulation`）**：
   - 严格离线调用本机 COMSOL Multiphysics 5.4 独立 Java API（`comsolcompile.exe` + 自带 JRE `ModelUtil.initStandalone(false)`），纯 ASCII 目录中转 + 单 JVM 参数化循环 + Java 1.6 语法兼容护栏，零弹窗、零触碰许可/升级设置；
-  - 编写 [comsol_sim/MyceliaComsolSim.java](comsol_sim/MyceliaComsolSim.java)，67.2 秒内真实求解 **6 工况 × 30 组参数化 = 180 条 COMSOL 5.4 有限元（BDF 隐式时间步 + 非结构三角网格）瞬态 PDE 轨迹**，输出 6 个可直接在 COMSOL 5.4 GUI 打开的原生 `.mph` 工程、6 张 33×33 FEM 云图 CSV（渲染见 [v06_comsol_fem_snapshots.png](v06_comsol_fem_snapshots.png)）与全量 8 探针数据 `comsol_fem_180runs_probes.csv`。
-- **双真实世界严苛防泄露实测**（[v06_real_worlds.py](v06_real_worlds.py)、[run_v06_comsol_skab_experiment.py](run_v06_comsol_skab_experiment.py)，一字未改 `MyceliaLiteBrain` 内核，100% 无 Task ID / 无旧数据回放）：
+  - 编写 [comsol_sim/MyceliaComsolSim.java](comsol_sim/MyceliaComsolSim.java)，67.2 秒内真实求解 **6 工况 × 30 组参数化 = 180 条 COMSOL 5.4 有限元（BDF 隐式时间步 + 非结构三角网格）瞬态 PDE 轨迹**，输出 6 个可直接在 COMSOL 5.4 GUI 打开的原生 `.mph` 工程、6 张 33×33 FEM 云图 CSV（渲染见 [assets/v06_comsol_fem_snapshots.png](assets/v06_comsol_fem_snapshots.png)）与全量 8 探针数据 `comsol_fem_180runs_probes.csv`。
+- **双真实世界严苛防泄露实测**（[v06_real_worlds.py](v06_real_worlds.py)、[archive/run_v06_comsol_skab_experiment.py](archive/run_v06_comsol_skab_experiment.py)，一字未改 `MyceliaLiteBrain` 内核，100% 无 Task ID / 无旧数据回放）：
   - **Track A（本机 COMSOL 5.4 真 FEM，严格按 Run 切分 20 训练 / 10 未见测试，200 步 3 纪元）**：
     - 零误分裂：Step 67（`8.72σ`）与 Step 134（`2.84σ`）精准自发长成 3 柱，总参数仅 **202,131**（比 `FixedTransformer` 230,694 轻 **12.4%**，比 `FixedJEPA` 619,782 轻 **67.4%**）；
     - 终态三纪元综合 **`98.19%`**（Era 1=`99.17%` / Era 2=`96.25%` / Era 3=`99.17%`，Step 180 峰值达 `99.9%`），全面碾压退化至 **`33.33%`** 的固定 Transformer 与固定 JEPA（净胜 **`+64.86%`**）；90% 重度坏探头下达 **`64.17%`**（基线 `26.46%` / `20.21%`）。
@@ -78,7 +78,7 @@
 - **真实 2D 物理场引擎（COMSOL 探针格式完全兼容）**（[pde_world.py](pde_world.py)）：
   - 在 RTX 5060 GPU 上批量求解真实 2D 达西渗流-对流扩散反应偏微分方程（$\partial C/\partial t + \mathbf{u}\cdot\nabla C = D\nabla^2 C - \lambda C + S$），采用自适应内子步严格锁定全局 $\text{CFL} \le 0.42$（彻底消除高网格显式数值振荡），4.6 秒解出 10,200 条真实瞬态物理场；
   - 空间布设 8 个物理探针（Domain Point Probes），按不规则连续时间步 $\Delta t$ 采集 $[C, |\nabla C|, \partial C/\partial t]$ 三通道数据，涵盖 3 纪元 6 种真实工况（稳态渗流、周期入口扩散、吸附层饱和穿透波、内部裂隙单点泄漏、双源交叉羽团污染、防渗墙边界击穿激波），叠加 360° 任意流向旋转与 90% 概率 1~2 探头故障注入；
-  - 内置 `load_comsol_probe_csv()` 通用解析器，可直接无缝读取 COMSOL 5.4+ 导出的探针 CSV 表格，并自动生成 6 工况物理场云图 [v05_pde_field_snapshots.png](v05_pde_field_snapshots.png)。
+  - 内置 `load_comsol_probe_csv()` 通用解析器，可直接无缝读取 COMSOL 5.4+ 导出的探针 CSV 表格，并自动生成 6 工况物理场云图 [results/v05_pde_field_snapshots.png](results/v05_pde_field_snapshots.png)。
 - **Mycelia-Lite 极轻量化自生长内核**（[mycelia_lite.py](mycelia_lite.py)）：
   - 提出**“共享冻结初级感官底座 + 极轻皮层微柱（`d_model=48`, `ood_dim=16`）”**减重机制：第 1 根种子柱发育成熟后，自动锁定共享初级感官底座（`PDESensorStem` 仅 ~1.2K 参数），后续每分裂一根极轻微柱仅增 ~67K 参数；
   - 完整继承 v0.4 的无干预自然律（能力驱动成熟 + 困惑写保护 + 连续突触代谢剪枝）。
@@ -89,7 +89,7 @@
 - **Origin 2024 出版级科研交付**：通过 `origin_v05_spec.json` 调用永久 `origin-scientific-plotting` Skill 自动生成 4 张 3216×2461 白底科研图（`Origin_v05_Fig1~4*.png`）及可编辑原生工程 `Mycelia_v05_PDE_Lite.opju`。
 
 ## [v0.4] — 能力驱动成熟 + 困惑写保护 (Surprise Write-Gate) + 200 步长周期自然演化
-- **核心自然律升级**（[autonomous_evolution.py](autonomous_evolution.py)，依然 100% 无阶段通知 / 无 Task ID / 零旧数据回放）：
+- **核心自然律升级**（[archive/autonomous_evolution.py](archive/autonomous_evolution.py)，依然 100% 无阶段通知 / 无 Task ID / 零旧数据回放）：
   1. **能力驱动成熟律（Competence-Based Maturation）**：柱子须同时满足基础发育期与近期在线掌握度达标才进入成熟态，让慢学习模态拥有足够发育时间，避免未学会前提前误分裂。
   2. **困惑写保护（Surprise Write-Gate / Metaplasticity）**：成熟柱突遇高度陌生新流时本能暂停覆盖写入（并阻止陌生样本污染自身流形标定缓存），只将困惑积攒进蓄水池，彻底杜绝延迟分裂覆盖坏短期记忆，同时偶发 1 步噪点不触发误分裂。
   3. **200 步大规模长周期演化**：数据池扩展至单世界 9,000 条样本流 × 200 高密度连续时间窗（3 纪元自然涌现）。
@@ -99,7 +99,7 @@
 - **永久 Origin 2024 Skill 实战出图**：通过 `origin_v04_spec.json` 一键调用 `origin-scientific-plotting` Skill 自动生成 4 张 3216×2461 白底出版级 PNG (`Origin_v04_Fig1~4*.png`) 与原生工程 `Mycelia_v04_200Steps.opju`。
 
 ## [v0.3] — 80 步完全无干预自然演化 & 本机 Origin 2024 科研自动化出图
-- **核心理念升级**：撤除人工阶段切分接口，改为极简底层自然律驱动的 `AutonomousMycelia`（[autonomous_evolution.py](autonomous_evolution.py)），初始仅 **1 根种子柱**，在 80 个连续高密度时间窗口（6,600 条样本流 × 3 纪元）中自主犯错、积累困惑度蓄水池、自发分裂与连续“用进废退”代谢。
+- **核心理念升级**：撤除人工阶段切分接口，改为极简底层自然律驱动的 `AutonomousMycelia`（[archive/autonomous_evolution.py](archive/autonomous_evolution.py)），初始仅 **1 根种子柱**，在 80 个连续高密度时间窗口（6,600 条样本流 × 3 纪元）中自主犯错、积累困惑度蓄水池、自发分裂与连续“用进废退”代谢。
 - **实测真实发现**：
   - 多物理场监测：Step 27 爆发 `8.54σ` 瞬间自发分裂（1→2 柱），Era 1/2 保持 95%~99.6%（固定基线暴跌至 50%）；Step 54~58 在 Era 3 到来时因母柱尚未封存发生延迟分裂，真实暴露出“延迟分裂写坏 Era 2 短期记忆”现象，Step 59 蓄水池溢出醒悟分裂（2→3 柱），最终综合 `66.4%`（固定基线 `33.3%` 的 2 倍），Era 1 长期记忆稳守 `100.0%`。
   - 2D 视觉探索：暴露出 80 步对视觉模态学习时间不足的问题，验证了不同模态需要不同的自主发育周期。
