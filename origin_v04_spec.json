@@ -1,0 +1,119 @@
+{
+  "output_dir": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架",
+  "opju_name": "Mycelia_v04_200Steps.opju",
+  "books": [
+    {
+      "name": "Phy200",
+      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_physics_200steps.csv",
+      "col_names": {
+        "1": "Evolution Step",
+        "3": "Mycelia v0.4 (Write-Gate)",
+        "4": "Fixed Transformer",
+        "5": "Fixed JEPA",
+        "6": "Era 1 Memory (Long-Term)",
+        "7": "Era 2 Memory (Rescued!)",
+        "8": "Era 3 Memory (New)",
+        "11": "Mycelia (Faulty Probes)",
+        "14": "Global Surprise (sigma)",
+        "17": "Living Columns"
+      }
+    },
+    {
+      "name": "Vis200",
+      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_visual_200steps.csv",
+      "col_names": {
+        "1": "Evolution Step",
+        "3": "Mycelia v0.4 (Autonomous)",
+        "4": "Fixed Transformer",
+        "5": "Fixed JEPA",
+        "6": "Mycelia Era 1 Retention",
+        "14": "Global Surprise (sigma)",
+        "17": "Living Columns"
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "name": "v04_Fig1_PhyAcc",
+      "filename": "Origin_v04_Fig1_Physics_200Step_Accuracy",
+      "book": "Phy200",
+      "x_col": 1,
+      "y_cols": [3, 4, 5, 11],
+      "colors": [10, 1, 4, 8],
+      "widths": [1800, 1400, 1400, 1600],
+      "dashes": [0, 1, 2, 0],
+      "x_label": "Autonomous Evolution Step (200 Windows, 9000 Stream Samples)",
+      "y_label": "Task-ID-Free Accuracy (%)",
+      "x_range": [0, 205, 25],
+      "y_range": [0, 114, 20],
+      "vlines": [66.5, 133.5],
+      "hlines": [],
+      "legend_pos": [150, 22],
+      "legend_fsize": 12,
+      "right_y": null
+    },
+    {
+      "name": "v04_Fig2_PhyEra",
+      "filename": "Origin_v04_Fig2_Physics_3Era_Retention",
+      "book": "Phy200",
+      "x_col": 1,
+      "y_cols": [6, 7, 8],
+      "colors": [4, 8, 10],
+      "widths": [1800, 1800, 1800],
+      "dashes": [0, 0, 0],
+      "x_label": "Autonomous Evolution Step (200 Windows)",
+      "y_label": "Per-Era Retention & Learning Accuracy (%)",
+      "x_range": [0, 205, 25],
+      "y_range": [-2, 114, 20],
+      "vlines": [66.5, 133.5],
+      "hlines": [],
+      "legend_pos": [36, 35],
+      "legend_fsize": 13,
+      "right_y": null
+    },
+    {
+      "name": "v04_Fig3_PhyMorpho",
+      "filename": "Origin_v04_Fig3_Physics_Morphogenesis_DualY",
+      "book": "Phy200",
+      "x_col": 1,
+      "y_cols": [14],
+      "colors": [2],
+      "widths": [1800],
+      "dashes": [0],
+      "x_label": "Autonomous Evolution Step (200 Windows)",
+      "y_label": "Global Novelty Surprise (sigma)",
+      "x_range": [0, 205, 25],
+      "y_range": [-0.5, 8.0, 2],
+      "vlines": [],
+      "hlines": [1.15],
+      "legend_pos": [42, 7.2],
+      "legend_fsize": 13,
+      "right_y": {
+        "y_col": 17,
+        "y_range": [0, 4.2, 1],
+        "color": 10,
+        "width": 2000,
+        "legend_pos": [155, 3.8]
+      }
+    },
+    {
+      "name": "v04_Fig4_VisAcc",
+      "filename": "Origin_v04_Fig4_Visual_200Step_CatchUp",
+      "book": "Vis200",
+      "x_col": 1,
+      "y_cols": [3, 4, 5, 6],
+      "colors": [10, 1, 4, 8],
+      "widths": [1800, 1400, 1400, 1400],
+      "dashes": [0, 1, 2, 0],
+      "x_label": "Autonomous Evolution Step (Visual World, 200 Windows)",
+      "y_label": "Task-ID-Free Accuracy (%)",
+      "x_range": [0, 205, 25],
+      "y_range": [0, 114, 20],
+      "vlines": [66.5, 133.5],
+      "hlines": [],
+      "legend_pos": [155, 92],
+      "legend_fsize": 12,
+      "right_y": null
+    }
+  ]
+}

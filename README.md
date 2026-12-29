@@ -21,9 +21,10 @@
 ## 三、快速运行与查看
 
 - **阶段对照总看板**：双击 **`dashboard.html`**；
-- **80 步自然无干预连续演化（Origin 2024 出版级曲线 + 原生工程）**：
-  - 数据表：`autonomous_physics_80steps.csv`（6,600 条物理流 × 80 密集步）、`autonomous_visual_80steps.csv`（6,600 条视觉流 × 80 密集步）
-  - 原生 Origin 2024 工程（双击可直接二次精修/导出 EPS/PDF/TIFF）：**`Mycelia_Autonomous_80Steps.opju`**
-  - 4 张 3216×2461 超清白底科研图：`Origin_Fig1_Physics_80Step_Accuracy.png`、`Origin_Fig2_Physics_Era_Memory.png`、`Origin_Fig3_Morphogenesis_DualY.png`、`Origin_Fig4_Visual_80Step_Accuracy.png`
-  - 重跑 80 步无干预实验：`python autonomous_evolution.py`；重跑 Origin 自动出图：`powershell -ExecutionPolicy Bypass -File plot_mycelia_origin.ps1`；
+- **v0.4 200 步长周期自然无干预演化（困惑写保护 + Origin 2024 出版级曲线）**：
+  - 数据表：`autonomous_physics_200steps.csv`、`autonomous_visual_200steps.csv`（单世界 9,000 条流 × 200 密集步）
+  - 原生 Origin 2024 工程（双击可直接二次精修/导出 EPS/PDF/TIFF）：**`Mycelia_v04_200Steps.opju`**
+  - 4 张 3216×2461 超清白底科研图：`Origin_v04_Fig1_Physics_200Step_Accuracy.png`、`Origin_v04_Fig2_Physics_3Era_Retention.png`、`Origin_v04_Fig3_Physics_Morphogenesis_DualY.png`、`Origin_v04_Fig4_Visual_200Step_CatchUp.png`
+  - 复现 200 步实验：`python autonomous_evolution.py`；复现 Origin Skill 自动出图：传入 `origin_v04_spec.json` 调用 `origin_plot_template.ps1`；
+- **Git 版本历史**：本项目已建规范本地 Git 仓库（`v0.1` → `v0.2` → `v0.3` → `v0.4`），可用 `SourceGit` 或 `GitHub Desktop` 直接打开查看每次架构改动与实验对比（详见 [CHANGELOG.md](CHANGELOG.md)）；
 - 一键重新在 RTX 5060 GPU 上复现双世界 3 种子阶段对比实验：双击 **`一键运行Mycelia实验.bat`**。
