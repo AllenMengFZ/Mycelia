@@ -4,6 +4,19 @@
 
 ---
 
+## [v0.6] — 本机 COMSOL 5.4 真实有限元 (FEM) 离线自动仿真 Skill + GitHub `waico/SKAB` 真实水循环双线验证
+- **永久 COMSOL 5.4 离线有限元自动仿真 Skill（`comsol-fem-simulation`）**：
+  - 严格离线调用本机 COMSOL Multiphysics 5.4 独立 Java API（`comsolcompile.exe` + 自带 JRE `ModelUtil.initStandalone(false)`），纯 ASCII 目录中转 + 单 JVM 参数化循环 + Java 1.6 语法兼容护栏，零弹窗、零触碰许可/升级设置；
+  - 编写 [comsol_sim/MyceliaComsolSim.java](comsol_sim/MyceliaComsolSim.java)，67.2 秒内真实求解 **6 工况 × 30 组参数化 = 180 条 COMSOL 5.4 有限元（BDF 隐式时间步 + 非结构三角网格）瞬态 PDE 轨迹**，输出 6 个可直接在 COMSOL 5.4 GUI 打开的原生 `.mph` 工程、6 张 33×33 FEM 云图 CSV（渲染见 [v06_comsol_fem_snapshots.png](v06_comsol_fem_snapshots.png)）与全量 8 探针数据 `comsol_fem_180runs_probes.csv`。
+- **双真实世界严苛防泄露实测**（[v06_real_worlds.py](v06_real_worlds.py)、[run_v06_comsol_skab_experiment.py](run_v06_comsol_skab_experiment.py)，一字未改 `MyceliaLiteBrain` 内核，100% 无 Task ID / 无旧数据回放）：
+  - **Track A（本机 COMSOL 5.4 真 FEM，严格按 Run 切分 20 训练 / 10 未见测试，200 步 3 纪元）**：
+    - 零误分裂：Step 67（`8.72σ`）与 Step 134（`2.84σ`）精准自发长成 3 柱，总参数仅 **202,131**（比 `FixedTransformer` 230,694 轻 **12.4%**，比 `FixedJEPA` 619,782 轻 **67.4%**）；
+    - 终态三纪元综合 **`98.19%`**（Era 1=`99.17%` / Era 2=`96.25%` / Era 3=`99.17%`，Step 180 峰值达 `99.9%`），全面碾压退化至 **`33.33%`** 的固定 Transformer 与固定 JEPA（净胜 **`+64.86%`**）；90% 重度坏探头下达 **`64.17%`**（基线 `26.46%` / `20.21%`）。
+  - **Track B（GitHub 开源水循环 8 传感器台架 `waico/SKAB`，严格按独立 CSV 实验文件切分，140 步 2 纪元）**：
+    - 采用物理满量程无截断归一化，在 Step 71 阀门节流工况到来时无监督困惑度跃升至 **`3.50σ`** 精准分裂为 2 柱，总参数仅 **135,010**（比 `FixedTransformer` 轻 **41.4%**，比 `FixedJEPA` 轻 **78.2%**）；
+    - Era 1 记忆 **`85.94% → 85.94%`（0.0% 遗忘！）**，Era 2 达 **`97.19%`**，全局综合 **`91.56%`**（对比 FixedTF `45.78%`、FixedJEPA `37.66%`，净胜 **`+45.78% ~ +53.90%`**）；85% 故障传感器下达 **`79.75%`**（基线 `43.50%` / `32.50%`）。
+- **Origin 2024 出版级交付**：自动输出 4 张 3216×2461 白底科研图（`Origin_v06_Fig1~4*.png`）及原生工程 `Mycelia_v06_COMSOL_And_SKAB.opju`。
+
 ## [v0.5] — 真实 2D 偏微分方程（ADR-PDE）多物理场 + Mycelia-Lite 极轻量化内核（比固定基线更小！）
 - **真实 2D 物理场引擎（COMSOL 探针格式完全兼容）**（[pde_world.py](pde_world.py)）：
   - 在 RTX 5060 GPU 上批量求解真实 2D 达西渗流-对流扩散反应偏微分方程（$\partial C/\partial t + \mathbf{u}\cdot\nabla C = D\nabla^2 C - \lambda C + S$），采用自适应内子步严格锁定全局 $\text{CFL} \le 0.42$（彻底消除高网格显式数值振荡），4.6 秒解出 10,200 条真实瞬态物理场；

@@ -31,7 +31,14 @@
   - 稀疏突触邻接矩阵 `Wiring` 与 `sparsity_mask` 思想（`ncps/wirings/wirings.py`）。
 - **Modifications**: 封装为支持批量多传感器轨迹并行推进及动态稀疏修剪的轻量皮层柱动力学单元 `CfCLiquidOrgan`（见 `organs.py`）。
 
-## 4. Foundational Academic References (理论参考文献)
+## 4. External Open-Source Evaluation Benchmark (外部开源评测基准集声明)
+- **Skoltech Anomaly Benchmark (`waico/SKAB`)**
+  - **Repository**: https://github.com/waico/SKAB
+  - **Authors**: Iurii D. Katser and Vyacheslav O. Kozitsin (Skolkovo Institute of Science and Technology, 2020)
+  - **License**: GNU General Public License v3.0 (GPL-3.0)
+  - **Usage & Separation Notice**: 本仓库**不包含、不分发**任何 SKAB 原始 CSV 数据文件或 SKAB 源代码，仅在独立基准评估脚本 `v06_real_worlds.py` 中以只读方式引用用户本地独立归档的 SKAB 公开水循环测试台架 CSV 数据集（`D:\开源工具库\科研与开源数据集\SKAB\data\`），以确保 Mycelia 核心框架许可证洁净合规。
+
+## 5. Foundational Academic References (理论参考文献)
 - Hawkins, J., et al. *A Framework for Intelligence and Cortical Function Based on Grid Cells in the Neocortex* (Thousand Brains Theory, Frontiers in Neural Circuits, 2019).
 - LeCun, Y. *A Path Towards Autonomous Machine Intelligence* (JEPA, OpenReview, 2022).
 - Bardes, A., Ponce, J., & LeCun, Y. *VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning* (ICLR 2022).

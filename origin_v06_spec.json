@@ -1,0 +1,252 @@
+{
+  "output_dir": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架",
+  "opju_name": "Mycelia_v06_COMSOL_And_SKAB.opju",
+  "books": [
+    {
+      "name": "COMSOL200",
+      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\v06_comsol_fem_200steps.csv",
+      "col_names": {
+        "1": "COMSOL Evolution Step",
+        "3": "Mycelia-Lite (202K)",
+        "4": "Fixed Transformer (231K)",
+        "5": "Fixed JEPA (620K)",
+        "6": "Era 1: Darcy & Inlet Diffusion",
+        "7": "Era 2: Breakthrough & Crack Leak",
+        "8": "Era 3: Dual Plume & Breach Shock",
+        "9": "Mycelia-Lite (Faulty Probes)",
+        "12": "COMSOL Surprise (sigma)",
+        "14": "Living Lite Columns",
+        "15": "Total Parameters (K)",
+        "16": "Active CfC Synapses (%)"
+      }
+    },
+    {
+      "name": "SKAB140",
+      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\v06_skab_real_140steps.csv",
+      "col_names": {
+        "1": "SKAB Water-Loop Step",
+        "3": "Mycelia-Lite (135K)",
+        "4": "Fixed Transformer (231K)",
+        "5": "Fixed JEPA (620K)",
+        "6": "Era 1: Normal & Pump/Rotor",
+        "7": "Era 2: Valve-1 & Valve-2",
+        "8": "Mycelia-Lite (Broken Sensors)",
+        "11": "SKAB Surprise (sigma)",
+        "13": "Living Lite Columns"
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "name": "v06_Fig1_COMSOLAcc",
+      "filename": "Origin_v06_Fig1_COMSOL_FEM_Accuracy",
+      "book": "COMSOL200",
+      "x_col": 1,
+      "y_cols": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "colors": [
+        10,
+        1,
+        4,
+        8
+      ],
+      "widths": [
+        1800,
+        1400,
+        1400,
+        1600
+      ],
+      "dashes": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "x_label": "Autonomous Step on Genuine COMSOL 5.4 FEM Data (200 Windows)",
+      "y_label": "Held-Out COMSOL FEM Accuracy (%)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        0,
+        114,
+        20
+      ],
+      "vlines": [
+        66.5,
+        133.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        146,
+        20
+      ],
+      "legend_fsize": 12,
+      "right_y": null
+    },
+    {
+      "name": "v06_Fig2_COMSOLEra",
+      "filename": "Origin_v06_Fig2_COMSOL_3Era_Retention",
+      "book": "COMSOL200",
+      "x_col": 1,
+      "y_cols": [
+        6,
+        7,
+        8
+      ],
+      "colors": [
+        4,
+        8,
+        10
+      ],
+      "widths": [
+        1800,
+        1800,
+        1800
+      ],
+      "dashes": [
+        0,
+        0,
+        0
+      ],
+      "x_label": "Autonomous Step on Genuine COMSOL 5.4 FEM Data",
+      "y_label": "Per-Era COMSOL FEM Retention (%)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        -2,
+        114,
+        20
+      ],
+      "vlines": [
+        66.5,
+        133.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        158,
+        42
+      ],
+      "legend_fsize": 12,
+      "right_y": null
+    },
+    {
+      "name": "v06_Fig3_COMSOLMorpho",
+      "filename": "Origin_v06_Fig3_COMSOL_Morphogenesis_DualY",
+      "book": "COMSOL200",
+      "x_col": 1,
+      "y_cols": [
+        12
+      ],
+      "colors": [
+        2
+      ],
+      "widths": [
+        1800
+      ],
+      "dashes": [
+        0
+      ],
+      "x_label": "Autonomous Step on Genuine COMSOL 5.4 FEM Data",
+      "y_label": "COMSOL FEM Novelty Surprise (sigma)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        -0.5,
+        10.8,
+        2
+      ],
+      "vlines": [],
+      "hlines": [
+        1.15
+      ],
+      "legend_pos": [
+        31,
+        9.7
+      ],
+      "legend_fsize": 12,
+      "right_y": {
+        "y_col": 14,
+        "y_range": [
+          0,
+          4.2,
+          1
+        ],
+        "color": 10,
+        "width": 2000,
+        "legend_pos": [
+          158,
+          3.8
+        ]
+      }
+    },
+    {
+      "name": "v06_Fig4_SKABReal",
+      "filename": "Origin_v06_Fig4_SKAB_Real_WaterLoop",
+      "book": "SKAB140",
+      "x_col": 1,
+      "y_cols": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "colors": [
+        10,
+        1,
+        4,
+        8,
+        15
+      ],
+      "widths": [
+        2000,
+        1400,
+        1400,
+        1500,
+        1500
+      ],
+      "dashes": [
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "x_label": "Autonomous Step on GitHub waico/SKAB Real Water-Loop Testbed",
+      "y_label": "Held-Out Real Sensor File Accuracy (%)",
+      "x_range": [
+        0,
+        145,
+        20
+      ],
+      "y_range": [
+        -2,
+        114,
+        20
+      ],
+      "vlines": [
+        70.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        38,
+        30
+      ],
+      "legend_fsize": 11,
+      "right_y": null
+    }
+  ]
+}

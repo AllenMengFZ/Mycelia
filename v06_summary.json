@@ -1,0 +1,87 @@
+{
+  "version": "v0.6",
+  "runtime_sec": 171.62,
+  "comsol_fem_track": {
+    "world": "Genuine COMSOL Multiphysics 5.4 FEM (180 parametric transient runs, 8 probes, 3 eras)",
+    "params": {
+      "mycelia_init_1col": 68017,
+      "mycelia_final_grown": 202131,
+      "fixed_transformer": 230694,
+      "fixed_jepa": 619782,
+      "reduction_vs_tf_pct": 12.4,
+      "reduction_vs_jepa_pct": 67.4
+    },
+    "mitosis_events": [
+      {
+        "step": 67,
+        "new_col_id": 1,
+        "num_columns": 2,
+        "surprise": 8.724,
+        "total_params": 135074
+      },
+      {
+        "step": 134,
+        "new_col_id": 2,
+        "num_columns": 3,
+        "surprise": 2.839,
+        "total_params": 202131
+      }
+    ],
+    "final_row": {
+      "Step": 200,
+      "Era": 3,
+      "Mycelia_COMSOL_Avg": 98.19,
+      "FixedTF_COMSOL_Avg": 33.33,
+      "FixedJEPA_COMSOL_Avg": 33.33,
+      "Mycelia_Era1": 99.17,
+      "Mycelia_Era2": 96.25,
+      "Mycelia_Era3": 99.17,
+      "Mycelia_Fault": 64.17,
+      "FixedTF_Fault": 26.46,
+      "FixedJEPA_Fault": 20.21,
+      "Global_Surprise": 0.2372,
+      "Write_Protected": 0,
+      "Num_Columns": 3,
+      "Total_Params_K": 202.13,
+      "Liquid_Synapse_Pct": 92.77,
+      "Emb_Std": 1.0272
+    }
+  },
+  "skab_real_track": {
+    "world": "GitHub waico/SKAB Real Water-Circulation 8-Sensor Hydraulic Testbed (Held-out CSV files)",
+    "params": {
+      "mycelia_init_1col": 67985,
+      "mycelia_final_grown": 135010,
+      "fixed_transformer": 230500,
+      "fixed_jepa": 619588,
+      "reduction_vs_tf_pct": 41.4,
+      "reduction_vs_jepa_pct": 78.2
+    },
+    "mitosis_events": [
+      {
+        "step": 71,
+        "new_col_id": 1,
+        "num_columns": 2,
+        "surprise": 3.5,
+        "total_params": 135010
+      }
+    ],
+    "final_row": {
+      "Step": 140,
+      "Era": 2,
+      "Mycelia_SKAB_Avg": 91.56,
+      "FixedTF_SKAB_Avg": 45.78,
+      "FixedJEPA_SKAB_Avg": 37.66,
+      "Mycelia_Era1": 85.94,
+      "Mycelia_Era2": 97.19,
+      "Mycelia_Fault": 79.75,
+      "FixedTF_Fault": 43.5,
+      "FixedJEPA_Fault": 32.5,
+      "Global_Surprise": 0.6841,
+      "Write_Protected": 0,
+      "Num_Columns": 2,
+      "Total_Params_K": 135.01,
+      "Liquid_Synapse_Pct": 90.38
+    }
+  }
+}
