@@ -1,0 +1,39 @@
+# Open-Source Notices, Licenses & Attributions (开源引用与合规声明)
+
+**Mycelia（智丝）** 是一个独立设计的通识自生长神经形态原型框架。本项目在架构设计与核心组件实现中明确借鉴、适配并移植了以下优秀开源项目与学术论文的思想，特此规范署名并遵守其各自开源协议：
+
+---
+
+## 1. Thousand Brains Project — `tbp.monty`
+- **Repository**: https://github.com/thousandbrainsproject/tbp.monty
+- **Copyright**: Copyright (c) 2021-2024 Numenta Inc.; Copyright (c) 2025-2026 Thousand Brains Project
+- **License**: MIT License
+- **Borrowed / Adapted Components**:
+  - Cortical Messaging Protocol (`CMP`, `src/tbp/monty/cmp.py`) 统一消息抽象（分离空间形态特征 `morphological`、非形态内容特征 `non_morphological` 与动态置信度 `confidence`）；
+  - Sensor Module (`SM`) 与 Learning Module (`LM`) 解耦及分布式皮层柱投票思想。
+- **Modifications**: 将原版基于字典与 `habitat-sim` 的非微分消息重写为领域无关的 PyTorch 可微张量协议 `CorticalPacket`（见 `cmp_protocol.py`）。
+
+## 2. Meta FAIR — `eb_jepa` (Energy-Based JEPA)
+- **Repository**: https://github.com/facebookresearch/eb_jepa
+- **Copyright**: Copyright (c) Meta Platforms, Inc. and affiliates.
+- **License**: Apache License, Version 2.0
+- **Borrowed / Adapted Components**:
+  - `BCS` (Batched Characteristic Slicing) 与 `epps_pulley` 特征函数高斯性防塌缩正则（`eb_jepa/losses.py` L347–401）；
+  - `HingeStdLoss` / `CovarianceLoss` 方差-协方差正则与潜空间能量预测框架（`eb_jepa/jepa.py`, `eb_jepa/losses.py`）。
+- **Modifications**: 移除了分布式通信强依赖以适配单机多场景运行，并扩展为单次前向对角掩码 Cross-Sensor 并行能量预测器与在线陌生度（Surprise）探测雷达（见 `organs.py`）。
+
+## 3. MIT CSAIL — `ncps` (Neural Circuit Policies)
+- **Repository**: https://github.com/mlech26l/ncps
+- **Copyright**: Copyright (c) 2020-2022 Mathias Lechner and Ramin Hasani
+- **License**: Apache License, Version 2.0
+- **Borrowed / Adapted Components**:
+  - `CfCCell` 闭式连续时间液态门控更新公式及 `LeCun` 激活函数（`ncps/torch/cfc_cell.py`）；
+  - 稀疏突触邻接矩阵 `Wiring` 与 `sparsity_mask` 思想（`ncps/wirings/wirings.py`）。
+- **Modifications**: 封装为支持批量多传感器轨迹并行推进及动态稀疏修剪的轻量皮层柱动力学单元 `CfCLiquidOrgan`（见 `organs.py`）。
+
+## 4. Foundational Academic References (理论参考文献)
+- Hawkins, J., et al. *A Framework for Intelligence and Cortical Function Based on Grid Cells in the Neocortex* (Thousand Brains Theory, Frontiers in Neural Circuits, 2019).
+- LeCun, Y. *A Path Towards Autonomous Machine Intelligence* (JEPA, OpenReview, 2022).
+- Bardes, A., Ponce, J., & LeCun, Y. *VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning* (ICLR 2022).
+- Hasani, R., Lechner, M., et al. *Closed-form Continuous-time Neural Networks* (Nature Machine Intelligence, 2022).
+- Rusu, A. A., et al. *Progressive Neural Networks* (2016); Yoon, J., et al. *Lifelong Learning with Dynamically Expandable Networks* (ICLR 2018); Evci, U., et al. *Rigging the Lottery: Making All Tickets Winners (RigL)* (ICML 2020).
