@@ -1,0 +1,97 @@
+{
+  "runtime_sec": 110.5,
+  "physics": {
+    "tag": "physics",
+    "world_title": "多物理场6测点连续监测（3纪元自然涌现）",
+    "total_steps": 80,
+    "era_boundaries": [
+      26,
+      53
+    ],
+    "csv_path": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_physics_80steps.csv",
+    "mitosis_events": [
+      {
+        "step": 27,
+        "new_col_id": 1,
+        "num_columns": 2,
+        "surprise": 8.54
+      },
+      {
+        "step": 59,
+        "new_col_id": 2,
+        "num_columns": 3,
+        "surprise": 1.882
+      }
+    ],
+    "final_row": {
+      "Step": 80,
+      "Era": 3,
+      "Mycelia_Seen_Avg": 66.39,
+      "FixedTF_Seen_Avg": 33.33,
+      "FixedJEPA_Seen_Avg": 33.33,
+      "Mycelia_Era1": 100.0,
+      "Mycelia_Era2": 0.0,
+      "Mycelia_Era3": 99.17,
+      "FixedTF_Era1": 0.0,
+      "FixedJEPA_Era1": 0.0,
+      "Mycelia_Fault": 51.25,
+      "FixedTF_Fault": 25.83,
+      "FixedJEPA_Fault": 27.92,
+      "Global_Surprise": 0.1808,
+      "Surprise_Pool": 0.0,
+      "Num_Columns": 3,
+      "Edge_Density_Pct": 33.33,
+      "Liquid_Synapse_Pct": 92.79,
+      "Emb_Std": 0.992
+    },
+    "final_params": {
+      "fixed_transformer": 230694,
+      "fixed_jepa": 619782,
+      "mycelia_final": 595683
+    }
+  },
+  "visual": {
+    "tag": "visual",
+    "world_title": "2D视觉空间探索（3纪元自然涌现）",
+    "total_steps": 80,
+    "era_boundaries": [
+      26,
+      53
+    ],
+    "csv_path": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_visual_80steps.csv",
+    "mitosis_events": [
+      {
+        "step": 26,
+        "new_col_id": 1,
+        "num_columns": 2,
+        "surprise": 2.463
+      }
+    ],
+    "final_row": {
+      "Step": 80,
+      "Era": 3,
+      "Mycelia_Seen_Avg": 35.42,
+      "FixedTF_Seen_Avg": 33.33,
+      "FixedJEPA_Seen_Avg": 33.33,
+      "Mycelia_Era1": 38.33,
+      "Mycelia_Era2": 0.0,
+      "Mycelia_Era3": 67.92,
+      "FixedTF_Era1": 0.0,
+      "FixedJEPA_Era1": 0.0,
+      "Mycelia_Fault": 17.5,
+      "FixedTF_Fault": 25.83,
+      "FixedJEPA_Fault": 19.38,
+      "Global_Surprise": 0.2848,
+      "Surprise_Pool": 0.0,
+      "Num_Columns": 2,
+      "Edge_Density_Pct": 100.0,
+      "Liquid_Synapse_Pct": 91.39,
+      "Emb_Std": 0.7788
+    },
+    "final_params": {
+      "fixed_transformer": 278984,
+      "fixed_jepa": 716168,
+      "mycelia_final": 474882
+    }
+  }
+}
