@@ -36,7 +36,7 @@
   - **Repository**: https://github.com/waico/SKAB
   - **Authors**: Iurii D. Katser and Vyacheslav O. Kozitsin (Skolkovo Institute of Science and Technology, 2020)
   - **License**: GNU General Public License v3.0 (GPL-3.0)
-  - **Usage & Separation Notice**: 本仓库**不包含、不分发**任何 SKAB 原始 CSV 数据文件或 SKAB 源代码，仅在独立基准评估脚本 `v06_real_worlds.py` 中以只读方式引用用户本地独立归档的 SKAB 公开水循环测试台架 CSV 数据集（`D:\开源工具库\科研与开源数据集\SKAB\data\`），以确保 Mycelia 核心框架许可证洁净合规。
+  - **Usage & Separation Notice**: 本仓库**不包含、不分发**任何 SKAB 原始 CSV 数据文件或 SKAB 源代码，仅在独立基准评估脚本 `v06_real_worlds.py` 中以只读方式引用用户自行克隆的 SKAB 公开水循环测试台架 CSV 数据集（通过 `--skab-dir` 或环境变量 `SKAB_DATA_DIR` 指定），以确保 Mycelia 核心框架许可证洁净合规。
 
 ## 5. Foundational Academic References (理论参考文献)
 - Hawkins, J., et al. *A Framework for Intelligence and Cortical Function Based on Grid Cells in the Neocortex* (Thousand Brains Theory, Frontiers in Neural Circuits, 2019).

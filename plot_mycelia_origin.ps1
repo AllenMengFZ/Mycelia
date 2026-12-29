@@ -5,7 +5,7 @@
 # ==============================================================================
 $ErrorActionPreference = 'Stop'
 
-$projDir = 'C:\Users\18036\Desktop\Mycelia-智丝通识自生长框架'
+$projDir = $PSScriptRoot
 $ioDir   = Join-Path $env:TEMP 'mycelia_origin_io'
 New-Item -ItemType Directory -Force -Path $ioDir | Out-Null
 

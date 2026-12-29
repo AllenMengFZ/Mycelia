@@ -21,7 +21,7 @@ import torch.nn.functional as F
 
 # ============================================================
 # 器官 A：MIT `ncps` 闭式连续时间液态单元 (Apache-2.0 移植改编)
-# 来源: D:\开源工具库\AI与大模型工具\ncps\ncps\torch\cfc_cell.py
+# 来源: https://github.com/mlech26l/ncps (ncps/torch/cfc_cell.py)
 # ============================================================
 
 class LeCunTanh(nn.Module):
@@ -102,7 +102,7 @@ class CfCLiquidOrgan(nn.Module):
 
 # ============================================================
 # 器官 B：Meta `eb_jepa` 防塌缩正则 + 单次并行 JEPA 能量器官 (Apache-2.0 移植改编)
-# 来源: D:\开源工具库\AI与大模型工具\eb_jepa\eb_jepa\losses.py (L54-106, L347-401)
+# 来源: https://github.com/facebookresearch/eb_jepa (eb_jepa/losses.py, L54-106, L347-401)
 # ============================================================
 
 def epps_pulley_1d(x: torch.Tensor, t_min: float = -3.0, t_max: float = 3.0, n_points: int = 10) -> torch.Tensor:

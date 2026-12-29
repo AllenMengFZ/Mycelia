@@ -1,10 +1,10 @@
 {
-  "output_dir": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架",
+  "output_dir": ".",
   "opju_name": "Mycelia_v06_COMSOL_And_SKAB.opju",
   "books": [
     {
       "name": "COMSOL200",
-      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\v06_comsol_fem_200steps.csv",
+      "csv": "v06_comsol_fem_200steps.csv",
       "col_names": {
         "1": "COMSOL Evolution Step",
         "3": "Mycelia-Lite (202K)",
@@ -22,7 +22,7 @@
     },
     {
       "name": "SKAB140",
-      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\v06_skab_real_140steps.csv",
+      "csv": "v06_skab_real_140steps.csv",
       "col_names": {
         "1": "SKAB Water-Loop Step",
         "3": "Mycelia-Lite (135K)",

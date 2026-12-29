@@ -14,3 +14,7 @@ Thumbs.db
 *.tmp
 *.bak
 *.log
+
+# External third-party benchmark data (e.g., cloned waico/SKAB)
+external_data/
+.pytest_cache/

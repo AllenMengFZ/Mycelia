@@ -1,10 +1,10 @@
 {
-  "output_dir": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架",
+  "output_dir": ".",
   "opju_name": "Mycelia_v04_200Steps.opju",
   "books": [
     {
       "name": "Phy200",
-      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_physics_200steps.csv",
+      "csv": "autonomous_physics_200steps.csv",
       "col_names": {
         "1": "Evolution Step",
         "3": "Mycelia v0.4 (Write-Gate)",
@@ -20,7 +20,7 @@
     },
     {
       "name": "Vis200",
-      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_visual_200steps.csv",
+      "csv": "autonomous_visual_200steps.csv",
       "col_names": {
         "1": "Evolution Step",
         "3": "Mycelia v0.4 (Autonomous)",

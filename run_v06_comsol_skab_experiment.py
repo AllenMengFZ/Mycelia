@@ -11,11 +11,13 @@ Mycelia-Lite v0.6 双真实世界自然演化实测脚本：
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
+import os
 import time
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import numpy as np
 import torch
@@ -205,11 +207,11 @@ def run_comsol_fem_track(root: Path, dev: torch.device) -> Dict:
     }
 
 
-def run_skab_real_track(root: Path, dev: torch.device) -> Dict:
+def run_skab_real_track(root: Path, dev: torch.device, skab_data_dir: Optional[Path] = None) -> Dict:
     print("\n" + "=" * 78)
     print("[Track B] GitHub 开源水循环 8 传感器真实工业基准集 `waico/SKAB` 140 步实测")
     print("=" * 78)
-    train_pool, test_pool, _, _ = load_skab_hydraulic_pools()
+    train_pool, test_pool, _, _ = load_skab_hydraulic_pools(skab_data_dir=skab_data_dir)
     print(
         "  -> 已严格按独立实验 CSV 文件划分 SKAB: "
         f"Train segs={[len(train_pool[c]) for c in range(4)]} | Held-out Test segs={[len(test_pool[c]) for c in range(4)]}"
@@ -319,19 +321,19 @@ def run_skab_real_track(root: Path, dev: torch.device) -> Dict:
     }
 
 
-def build_origin_v06_spec(root: Path, comsol_res: Dict, skab_res: Dict) -> Path:
+def build_origin_v06_spec(root: Path, comsol_res: Dict, skab_res: Optional[Dict]) -> Path:
     c_params_k = round(comsol_res["params"]["mycelia_final_grown"] / 1000.0)
     tf_k = round(comsol_res["params"]["fixed_transformer"] / 1000.0)
     jp_k = round(comsol_res["params"]["fixed_jepa"] / 1000.0)
-    s_params_k = round(skab_res["params"]["mycelia_final_grown"] / 1000.0)
+    s_params_k = round(skab_res["params"]["mycelia_final_grown"] / 1000.0) if skab_res else 135
 
     spec = {
-        "output_dir": str(root),
+        "output_dir": ".",
         "opju_name": "Mycelia_v06_COMSOL_And_SKAB.opju",
         "books": [
             {
                 "name": "COMSOL200",
-                "csv": str(root / "v06_comsol_fem_200steps.csv"),
+                "csv": "v06_comsol_fem_200steps.csv",
                 "col_names": {
                     "1": "COMSOL Evolution Step",
                     "3": f"Mycelia-Lite ({c_params_k}K)",
@@ -349,7 +351,7 @@ def build_origin_v06_spec(root: Path, comsol_res: Dict, skab_res: Dict) -> Path:
             },
             {
                 "name": "SKAB140",
-                "csv": str(root / "v06_skab_real_140steps.csv"),
+                "csv": "v06_skab_real_140steps.csv",
                 "col_names": {
                     "1": "SKAB Water-Loop Step",
                     "3": f"Mycelia-Lite ({s_params_k}K)",
@@ -455,12 +457,30 @@ def build_origin_v06_spec(root: Path, comsol_res: Dict, skab_res: Dict) -> Path:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Mycelia-Lite v0.6 COMSOL 5.4 FEM + waico/SKAB benchmark")
+    parser.add_argument("--skab-dir", type=str, default=None, help="Path to cloned waico/SKAB/data directory")
+    parser.add_argument("--skip-skab", action="store_true", help="Run Track A (COMSOL FEM) only")
+    args = parser.parse_args()
+
     t0 = time.time()
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    root = Path(r"C:\Users\18036\Desktop\Mycelia-智丝通识自生长框架")
+    root = Path(__file__).resolve().parent
 
     comsol_res = run_comsol_fem_track(root, dev)
-    skab_res = run_skab_real_track(root, dev)
+
+    skab_res: Optional[Dict] = None
+    if not args.skip_skab:
+        cand = Path(args.skab_dir) if args.skab_dir else Path(os.environ.get("SKAB_DATA_DIR", str(root / "external_data" / "SKAB" / "data")))
+        if (cand / "anomaly-free").exists():
+            skab_res = run_skab_real_track(root, dev, skab_data_dir=cand)
+        else:
+            print(
+                f"\n[Track B Skipped] SKAB data not found at: {cand}\n"
+                "  To run Track B, clone the open-source dataset separately:\n"
+                "    git clone https://github.com/waico/SKAB.git external_data/SKAB\n"
+                "  and re-run: python run_v06_comsol_skab_experiment.py --skab-dir external_data/SKAB/data"
+            )
+
     build_origin_v06_spec(root, comsol_res, skab_res)
 
     summary = {
@@ -472,7 +492,7 @@ def main() -> None:
     with open(root / "v06_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 
-    print(f"\n=== Mycelia-Lite v0.6 双真实世界实测全部完成！总耗时 {time.time() - t0:.1f} 秒 ===")
+    print(f"\n=== Mycelia-Lite v0.6 实测全部完成！总耗时 {time.time() - t0:.1f} 秒 ===")
 
 
 if __name__ == "__main__":

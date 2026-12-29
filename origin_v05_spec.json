@@ -1,10 +1,10 @@
 {
-  "output_dir": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架",
+  "output_dir": ".",
   "opju_name": "Mycelia_v05_PDE_Lite.opju",
   "books": [
     {
       "name": "PDE200",
-      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\v05_pde_200steps.csv",
+      "csv": "v05_pde_200steps.csv",
       "col_names": {
         "1": "Evolution Step",
         "3": "Mycelia-Lite v0.5 (202K)",

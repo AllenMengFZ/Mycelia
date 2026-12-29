@@ -4,6 +4,15 @@
 
 ---
 
+## [v1.0] — GitHub 开源正式发布版（全跨平台即装即跑 + 零隐私/路径残留 + 双语旗舰文档）
+- **全面跨平台化与隐私/路径清洗**：
+  - 彻底清除所有代码、JSON 配置、脚本与文档中的个人本机路径残留（全面改用 `Path(__file__).resolve().parent`、`$PSScriptRoot` 与 `--skab-dir` / `SKAB_DATA_DIR` 参数化接口），确保全球开发者在 Windows / Linux / macOS 下 `git clone` 即可复现；
+  - 补齐标准开源基础设施：**MIT `LICENSE`**、精简 **`requirements.txt`**、完善 **`.gitignore`**（隔离 `external_data/`）与 30 秒零外部数据依赖的快速体验脚本 **[quick_demo.py](quick_demo.py)**；
+  - 通过官方 `privacy_and_size_audit.py` 体检（总大小 ~13.5 MB，单文件最大 1.85 MB，0 嵌套 `.git`、0 隐私信息、0 断链、0 GPL 数据混入）。
+- **国际开源旗舰文档与架构图**：
+  - 绘制高分辨率系统架构与活体形态发生全景图 **[assets/mycelia_architecture.png](assets/mycelia_architecture.png)**；
+  - 编写完整国际英文主 **[README.md](README.md)** 与原生简体中文 **[README_ZH.md](README_ZH.md)**，完整呈现 5 个世界（含本机 COMSOL 5.4 真有限元与 GitHub `waico/SKAB` 真实水循环）的实测对照表、Origin 2024 出版级曲线、诚实局限性分析与 BibTeX 引用。
+
 ## [v0.6] — 本机 COMSOL 5.4 真实有限元 (FEM) 离线自动仿真 Skill + GitHub `waico/SKAB` 真实水循环双线验证
 - **永久 COMSOL 5.4 离线有限元自动仿真 Skill（`comsol-fem-simulation`）**：
   - 严格离线调用本机 COMSOL Multiphysics 5.4 独立 Java API（`comsolcompile.exe` + 自带 JRE `ModelUtil.initStandalone(false)`），纯 ASCII 目录中转 + 单 JVM 参数化循环 + Java 1.6 语法兼容护栏，零弹窗、零触碰许可/升级设置；

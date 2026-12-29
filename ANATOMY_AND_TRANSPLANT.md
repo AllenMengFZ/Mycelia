@@ -1,12 +1,12 @@
 # 大厂开源底座“器官解剖”与移植蓝图（Mycelia 智丝框架）
 
-本文档记录我们在动手编写 **Mycelia（智丝）** 之前，对已归档在 `D:\开源工具库\AI与大模型工具\` 的三大开源底座进行**真实源码级解剖**的结果，用零基础大白话讲清：**我们到底从每个开源仓库里摘了哪颗“器官”、对应原代码的哪几行、又为什么要剔除它们的冗余包袱。**
+本文档记录我们在动手编写 **Mycelia（智丝）** 之前，对三大顶级开源神经/世界模型底座进行**真实源码级解剖**的结果，用零基础大白话讲清：**我们到底从每个开源仓库里摘了哪颗“器官”、对应原代码的哪几行、又为什么要剔除它们的冗余包袱。**
 
 ---
 
 ## 一、器官 1：来自 `thousandbrainsproject/tbp.monty`（MIT 协议）
 
-- **本地归档路径**：`D:\开源工具库\AI与大模型工具\tbp.monty\`
+- **官方开源仓库**：https://github.com/thousandbrainsproject/tbp.monty
 - **核心解剖文件**：
   - `src\tbp\monty\cmp.py`（L56–295，`Message` 类）
   - `src\tbp\monty\frameworks\models\abstract_monty_classes.py`（`RuntimeMonty`、`SensorModule`、`LearningModule` 抽象协议）
@@ -22,7 +22,7 @@
 
 ## 二、器官 2：来自 `facebookresearch/eb_jepa`（Apache-2.0 协议）
 
-- **本地归档路径**：`D:\开源工具库\AI与大模型工具\eb_jepa\`
+- **官方开源仓库**：https://github.com/facebookresearch/eb_jepa
 - **核心解剖文件**：
   - `eb_jepa\jepa.py`（L36–205，`JEPA` 联合嵌入预测与 `JEPAProbe` 范式）
   - `eb_jepa\losses.py`（L54–106 `HingeStdLoss` / `CovarianceLoss`；**L347–401 `epps_pulley` 与 `BCS` 特征函数切片防塌缩正则**）
@@ -36,7 +36,7 @@
 
 ## 三、器官 3：来自 `mlech26l/ncps`（Apache-2.0 协议）
 
-- **本地归档路径**：`D:\开源工具库\AI与大模型工具\ncps\`
+- **官方开源仓库**：https://github.com/mlech26l/ncps
 - **核心解剖文件**：
   - `ncps\torch\cfc_cell.py`（L26–167，`LeCun` 激活函数与 `CfCCell` 闭式连续时间液态单元）
   - `ncps\wirings\wirings.py`（L18–190，`Wiring` 有向稀疏突触邻接矩阵）

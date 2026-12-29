@@ -1,7 +1,7 @@
 r"""
 Mycelia v0.6 双真实数据源接口：
-1. 本机 COMSOL Multiphysics 5.4 离线有限元（FEM）真实仿真数据加载与采样器 (`comsol_sim/`)
-2. GitHub 开源水循环 8 传感器真实工业基准集 `waico/SKAB` 只读加载器 (`D:\开源工具库\科研与开源数据集\SKAB\data\`)
+1. COMSOL Multiphysics 5.4 离线有限元（FEM）真实仿真数据加载与采样器 (`comsol_sim/`)
+2. GitHub 开源水循环 8 传感器真实工业基准集 `waico/SKAB` 只读加载器（通过环境变量 `SKAB_DATA_DIR` 或 `--skab-dir` 指定本地克隆目录）
 
 严格遵循科研防泄露准则：
 - COMSOL FEM：30 组独立有限元参数化求解轨迹按 Run 级别严格划分（前 20 组训练 / 后 10 组未见测试，绝不交叉！）
@@ -12,6 +12,7 @@ Mycelia v0.6 双真实数据源接口：
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -274,15 +275,24 @@ def _extract_contiguous_segments(df: pd.DataFrame, anomaly_only: bool) -> List[n
 
 
 def load_skab_hydraulic_pools(
-    skab_data_dir: Path = Path(r"D:\开源工具库\科研与开源数据集\SKAB\data"),
+    skab_data_dir: Path | None = None,
 ) -> Tuple[Dict[int, List[np.ndarray]], Dict[int, List[np.ndarray]], np.ndarray, np.ndarray]:
     """
-    只读加载 `waico/SKAB`（GPL-3.0，独立存放在 D 盘开源库，不拷入本仓库）。
+    只读加载 `waico/SKAB`（GPL-3.0，本仓库不附带该数据集，需用户单独克隆）。
     严格按独立实验 CSV 文件划分训练集与未见测试集；传感器采用物理满量程归一化（保留真实物理量差，无平顶截断）。
     纪元划分（符合真实水力物理机制）：
       Era 1（高流量泵循环运行）: Class 0 = Normal (anomaly-free), Class 1 = Pump/Rotor/Fluid Fault (other)
       Era 2（阀门节流突变工况）: Class 2 = Valve-1 Outlet (valve1), Class 3 = Valve-2 Inlet (valve2)
     """
+    if skab_data_dir is None:
+        skab_data_dir = Path(os.environ.get("SKAB_DATA_DIR", "./external_data/SKAB/data"))
+    skab_data_dir = Path(skab_data_dir)
+    if not (skab_data_dir / "anomaly-free").exists():
+        raise FileNotFoundError(
+            f"SKAB dataset directory not found: {skab_data_dir}\n"
+            "Please clone https://github.com/waico/SKAB into ./external_data/SKAB "
+            "or pass --skab-dir /path/to/SKAB/data"
+        )
     def _phys_scale(arr: np.ndarray) -> np.ndarray:
         return ((arr - SKAB_PHYS_CENTER[None, :]) / SKAB_PHYS_SCALE[None, :]).astype(np.float32)
 

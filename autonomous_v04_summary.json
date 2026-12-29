@@ -9,7 +9,7 @@
       66,
       133
     ],
-    "csv_path": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_physics_200steps.csv",
+    "csv_path": "autonomous_physics_200steps.csv",
     "mitosis_events": [
       {
         "step": 67,
@@ -60,7 +60,7 @@
       66,
       133
     ],
-    "csv_path": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\autonomous_visual_200steps.csv",
+    "csv_path": "autonomous_visual_200steps.csv",
     "mitosis_events": [
       {
         "step": 65,
