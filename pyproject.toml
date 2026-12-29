@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mycelia-brain"
+version = "2.0.0"
+description = "Mycelia (智丝): A Domain-Agnostic, Self-Growing Cortical Neural Framework for Replay-Free, Task-ID-Free Continual Learning"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "AllenMengFZ" }
+]
+keywords = [
+  "continual-learning",
+  "replay-free",
+  "task-id-free",
+  "jepa",
+  "liquid-neural-networks",
+  "thousand-brains",
+  "self-growing-neural-network",
+  "pytorch",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "torch>=2.1.0",
+  "numpy>=1.24.0",
+  "pandas>=2.0.0",
+  "matplotlib>=3.7.0",
+]
+
+[project.optional-dependencies]
+vision = [
+  "torchvision>=0.16.0",
+  "pillow>=9.5.0",
+]
+dev = [
+  "pytest>=7.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/AllenMengFZ/Mycelia"
+Repository = "https://github.com/AllenMengFZ/Mycelia"
+Issues = "https://github.com/AllenMengFZ/Mycelia/issues"
+
+[tool.setuptools.packages.find]
+include = ["mycelia*"]

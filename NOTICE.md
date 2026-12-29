@@ -31,7 +31,13 @@
   - 稀疏突触邻接矩阵 `Wiring` 与 `sparsity_mask` 思想（`ncps/wirings/wirings.py`）。
 - **Modifications**: 封装为支持批量多传感器轨迹并行推进及动态稀疏修剪的轻量皮层柱动力学单元 `CfCLiquidOrgan`（见 `organs.py`）。
 
-## 4. External Open-Source Evaluation Benchmark (外部开源评测基准集声明)
+## 4. External Open-Source Evaluation Benchmarks & Optional Vision Stems (外部开源评测基准与可选视觉底座声明)
+- **Meta FAIR — `DINOv2` (Self-Supervised Vision Foundation Backbone)**
+  - **Repository**: https://github.com/facebookresearch/dinov2
+  - **License**: Apache License, Version 2.0
+  - **Usage**: 在 `mycelia/vision_stem.py` 与 `run_v20_cifar100_benchmark.py` 中作为可选冻结自监督视觉主干按需经 `torch.hub` 下载加载，本仓库不分发模型权重文件。
+- **CIFAR-100 Dataset (Krizhevsky, 2009)**
+  - **Usage**: 在 `run_v20_cifar100_benchmark.py` 中经 `torchvision.datasets.CIFAR100` 按需下载至 `.gitignore` 忽略目录 `external_data/`，本仓库不包含原始数据集文件。
 - **Skoltech Anomaly Benchmark (`waico/SKAB`)**
   - **Repository**: https://github.com/waico/SKAB
   - **Authors**: Iurii D. Katser and Vyacheslav O. Kozitsin (Skolkovo Institute of Science and Technology, 2020)

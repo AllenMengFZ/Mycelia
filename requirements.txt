@@ -2,3 +2,6 @@ torch>=2.1.0
 numpy>=1.24.0
 pandas>=2.0.0
 matplotlib>=3.7.0
+# Optional for v2.0 Split-CIFAR-100 vision benchmarks (or install via: pip install -e ".[vision]")
+# torchvision>=0.16.0
+# pillow>=9.5.0

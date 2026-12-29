@@ -1,16 +1,17 @@
 <div align="center">
 
-# Mycelia (智丝)
+# Mycelia (智丝) `v2.0`
 
-**A Domain-Agnostic, Self-Growing Cortical Framework Inspired by Thousand Brains, EB-JEPA, and Liquid Neural Circuits**
+**A Domain-Agnostic, Self-Growing Cortical Neural Framework Inspired by Thousand Brains, EB-JEPA, and Liquid Neural Circuits**
 
 *"Structure determines function, and function reshapes structure."*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](requirements.txt)
-[![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C.svg)](requirements.txt)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
+[![PyTorch 2.1+](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C.svg)](pyproject.toml)
 [![Replay-Free](https://img.shields.io/badge/Continual_Learning-100%25_Replay--Free-10B981.svg)](#key-experimental-results)
 [![Task-ID-Free](https://img.shields.io/badge/Inference-100%25_Task--ID--Free-8B5CF6.svg)](#key-experimental-results)
+[![Boundary-Free](https://img.shields.io/badge/Mitosis-Zero_Era_Boundaries-F59E0B.svg)](#key-experimental-results)
 
 **English** | [**简体中文 (Chinese README)**](README_ZH.md) | [**Changelog**](CHANGELOG.md) | [**Architecture Anatomy**](ANATOMY_AND_TRANSPLANT.md) | [**Open-Source Notices**](NOTICE.md)
 
@@ -19,118 +20,167 @@
 ---
 
 <p align="center">
-  <img src="assets/mycelia_architecture.png" alt="Mycelia-Lite v1.0 Architecture & Biological Morphogenesis" width="100%"/>
+  <img src="assets/mycelia_architecture.png" alt="Mycelia Architecture & Biological Morphogenesis" width="100%"/>
 </p>
+
+## What's New in `v2.0`
+
+- **Conquered 10-Era Split-CIFAR-100 (100 Classes, 3 Seeds, Self-Supervised `DINOv2-ViT-S/14`)**:
+  - **27/27 Exact Autonomous Mitosis Events** (`1 → 10` micro-columns across 3/3 seeds with **zero era boundary signals, zero replay, zero Task IDs**, totaling only **1.43M trainable parameters** — 15× lighter than ViT-S / 60× lighter than ViT-B).
+  - **`83.43 ± 0.11%`** clean 100-class accuracy (`+27.45%` over `v1.1`, `+69.1%–+73.6%` over Oracle-Boundary `LwF`/`EWC`/`Naive`, `+2.18%` over `NCM-CLS`, and within `0.23%` of static `Whitened-NCM-CLS 83.66%` — with **near-zero forgetting**: Era 1 `85.5%` vs Era 10 `86.2%`).
+  - **Beats Non-Continual Joint MLP Under Real RGB Pixel Occlusion**: At **44.4% destroyed raw image area**, `Mycelia v2.0` scores **`57.18 ± 0.23%`**, beating even the non-continual `Joint Upper-Bound MLP (54.66%)` by **`+2.52%`** while its unsupervised cross-patch JEPA radar suppresses occluded quadrants by **`9.10×` (33% occ) / `4.31×` (44% occ)**!
+- **Installable Modular PyTorch Package (`mycelia/` + `pyproject.toml`)**:
+  - `pip install -e .` gives clean imports (`from mycelia import MyceliaCorticalBrain, MyceliaLiteBrain, CorticalPacket`) with **7 automated core unit tests** (`python -m unittest discover -s tests -v`) and 100% backward compatibility with all `v0.1–v1.1` scripts.
+- **Universal Stem-Space Online Shrinkage Whitening**:
+  - Eliminates multi-column "black-hole" routing collapse (`route_acc`: `56.27% → 84.72%`, column wins evenly balanced `933–1,058` out of 1,000 per era) using only compact `D × D` within-class scatter matrices — **zero stored images or old feature buffers**.
+
+---
 
 ## Why Mycelia?
 
-Mainstream deep learning architectures (Transformers, fixed-backbone JEPAs) lock their neural topology before training begins and rely on massive data replay to avoid catastrophic forgetting. When deployed in evolving physical or industrial worlds—where **new unseen regimes emerge dynamically** and **sensors fail unexpectedly**—fixed architectures either overwrite past knowledge (forgetting drops to `0%`) or require expensive full retraining.
+Mainstream deep learning architectures (Transformers, fixed-backbone JEPAs) lock their neural topology before training begins and rely on massive data replay to avoid catastrophic forgetting. When deployed in evolving physical, industrial, or visual worlds—where **new unseen regimes emerge dynamically** and **sensors/pixels fail unexpectedly**—fixed architectures either overwrite past knowledge (forgetting drops to `0%`) or require expensive full retraining.
 
-**Mycelia** (named after living fungal mycelial networks) takes a different path: **let structural morphogenesis co-evolve with experience**.
-Starting from a single lightweight micro-column (**68K parameters**), Mycelia monitors its own internal **Surprise (novelty energy)** without ever being told task boundaries or replaying old training data. When an unfamiliar physical era emerges:
-1. **Competence-Based Maturation** ensures immature columns finish learning before locking in;
-2. **Surprise Write-Gate (Metaplasticity)** immediately pauses destructive weight overwriting upon sudden novelty spikes;
-3. **Spontaneous Mitosis (Neurogenesis)** locks the shared primary sensory stem (~1.2K params), seals the mature column, and sprouts a new lightweight micro-column (~67K params);
+**Mycelia** (named after living fungal mycelial networks) lets **structural morphogenesis co-evolve with experience**:
+1. **Competence-Based Maturation** ensures immature columns master their current era before locking in;
+2. **Dual-Channel Free-Energy Surprise + True LIF Accumulator** (`R_t = 0.75 R_{t-1} + excess`) fuses sensory manifold novelty with pre-update prediction error and immediately activates the **Surprise Write-Gate** to halt destructive overwriting;
+3. **Spontaneous Mitosis (Neurogenesis)** locks the shared primary sensory stem, seals the mature column, and sprouts a new lightweight cortical micro-column (`~67K` edge physics / `~143K` 100-class vision);
 4. **Continuous Metabolism** dynamically prunes weak `CfC` liquid synapses and redundant inter-column Hebbian edges;
-5. **Task-ID-Free Energy Routing & Sensor Gating** routes unseen test inputs to the lowest-energy column while automatically masking broken or occluded sensors in a single forward pass.
-
-> **Result**: Even **after growing to 3 complete columns (202,131 params)**, `Mycelia-Lite` is **12.4% smaller than a Fixed Transformer (230,694)** and **67.4% smaller (3.1× lighter) than a Fixed JEPA (619,782)**—while outperforming both by **+45% to +65% accuracy** on genuine **COMSOL Multiphysics 5.4 FEM** simulations and the real-world **Skoltech Water-Circulation (`waico/SKAB`)** industrial sensor testbed!
+5. **Task-ID-Free Energy Routing & Unsupervised JEPA Sensor Gating** routes unseen inputs to the lowest-energy column while automatically masking broken probes or occluded image quadrants in a single forward pass.
 
 ---
 
 ## Key Experimental Results
 
-All benchmarks below are evaluated under strict **100% Replay-Free**, **100% Task-ID-Free**, and **Zero Manual Stage Signal** protocols (the model is never informed when a new era begins or which era a test sample belongs to).
+All Mycelia benchmarks below operate under strict **100% Replay-Free**, **100% Task-ID-Free**, and **Zero Manual Era Boundary** protocols (whereas `EWC` and `LwF` are explicitly granted oracle era boundaries!).
 
-| Domain / World (Same Unmodified Core!) | Model | Final Params | Mitosis Events (Auto) | Held-Out Multi-Era Avg | Per-Era Retention (Final) | Heavy Faulty Sensor / Occlusion |
+### Track 1: Mainstream AI Continual-Learning Benchmark — 10-Era Split-CIFAR-100 (`v2.0`, 3 Seeds, `DINOv2-ViT-S/14`)
+
+| Model | Era Boundaries | Trainable Params | Auto Mitosis (3/3 Seeds) | Clean 100-Class | 33.3% Real Pixel Occ | 44.4% Real Pixel Occ | JEPA Clean/Occ Weight Ratio |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Joint Upper-Bound MLP (Non-CL)* | *All jointly* | *710K* | *Fixed* | *87.76%* | *66.58%* | *54.66%* | — |
+| **`Mycelia v2.0 (Foveal10)`** | **0 (Blind)** | **1.43M (10 cols)** | **9/9 exact (27/27)** | **`83.43 ± 0.11%`** | **`66.20 ± 0.09%`** | **`57.18 ± 0.23%`** *(+2.52% > Joint!)* | **`9.10× / 4.31×`** |
+| *└ Ablation: `Foveal10` No-JEPA-Gate* | 0 (Blind) | 1.43M | 9/9 exact | 83.53 ± 0.09% | 65.39 ± 0.26% *(↓0.81%)* | 55.95 ± 0.49% *(↓1.23%)* | 1.00× |
+| **`Mycelia v2.0 (9-Patch Spatial)`** | **0 (Blind)** | **1.43M (10 cols)** | **9/9 exact (27/27)** | **`81.14 ± 0.26%`** | **`62.61 ± 0.38%`** *(> WNCM-Patch)* | **`51.92 ± 0.14%`** *(> WNCM-Patch)* | **`7.34× / 4.00×`** |
+| *└ Ablation: `9-Patch` No-JEPA-Gate* | 0 (Blind) | 1.43M | 9/9 exact | 81.75 ± 0.09% | 60.89 ± 0.34% *(↓1.72%)* | 48.79 ± 0.55% *(↓3.13%)* | 1.00× |
+| `Whitened-NCM (DINOv2 CLS)` *(Static)* | N/A | 186K (table) | Static | 83.66 ± 0.00% | 66.63 ± 0.00% | 58.00 ± 0.00% | — |
+| `Whitened-NCM (PatchAvg)` *(Static)* | N/A | 186K (table) | Static | 82.19 ± 0.00% | 62.29 ± 0.00% | 50.99 ± 0.00% | — |
+| `NCM (DINOv2 CLS)` *(Static)* | N/A | 38.4K | Static | 81.25 ± 0.00% | 63.47 ± 0.00% | 54.54 ± 0.00% | — |
+| `Mycelia v1.1 (Direct Port)` | 0 (Blind) | 1.33M (10 cols) | 9/9 exact | 55.98 ± 0.83% | 36.47 ± 1.13% | 24.96 ± 1.69% | — |
+| `LwF` *(Oracle Boundary)* | **Oracle** | 710K | Fixed | 14.34 ± 0.10% | 11.32 ± 0.47% | 10.04 ± 0.42% | — |
+| `EWC` *(Oracle Boundary)* | **Oracle** | 710K | Fixed | 10.06 ± 0.35% | 9.30 ± 0.11% | 8.72 ± 0.04% | — |
+| `Naive Fine-Tune` | None | 710K | Fixed | 9.86 ± 0.06% | 9.17 ± 0.06% | 8.56 ± 0.04% | — |
+
+> **Latency (10 grown columns)**: Batch `B=64` achieves **`0.737 ms/img` (CPU)** & **`0.857 ms/img` (GPU)** (>1,160–1,350 img/s); single-sample `B=1` runs in **`22.4 ms` (CPU, 45 Hz)**.
+
+### Track 2: Real Multi-Physics FEM & Industrial Sensor Streams (`v0.5–v1.1`, 5-Seed Statistical Suite)
+
+| Domain / World | Model | Final Params | Auto Mitosis | Held-Out Multi-Era Avg | Era-1 Forgetting / Retention | Heavy Faulty Sensors |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **COMSOL Multiphysics 5.4 Real FEM** *(v0.6)*<br>180 parametric FEM runs (20 train / 10 held-out test per regime), 8 probes, 360° flow rotations, 3 eras / 6 regimes, 200 steps | **`Mycelia-Lite`** | **202,131** *(12.4% < TF)* | Step 67 (`8.72σ`)<br>Step 134 (`2.84σ`) | **98.19%**<br>*(peak 99.9%)* | **99.2% / 96.3% / 99.2%** | **64.17%** *(90% faulty)* |
-| | `FixedTransformer` | 230,694 | Fixed | 33.33% | 0.0% / 0.0% / 100% | 26.46% |
-| | `FixedJEPA` | 619,782 | Fixed | 33.33% | 0.0% / 0.0% / 100% | 20.21% |
-| **Real Industrial Water-Loop `waico/SKAB`** *(v0.6)*<br>46,806 1 Hz physical rows × 8 sensors, strict held-out experiment CSV files, 2 eras / 4 states, 140 steps | **`Mycelia-Lite`** | **135,010** *(41.4% < TF)* | Step 71 (`3.50σ`) | **91.56%** | **85.9% → 85.9% (0.0% forget!)**<br>Era 2: **97.2%** | **79.75%** *(85% faulty)* |
-| | `FixedTransformer` | 230,500 | Fixed | 45.78% | Severe forgetting | 43.50% |
-| | `FixedJEPA` | 619,588 | Fixed | 37.66% | Severe forgetting | 32.50% |
-| **GPU 2D ADR-PDE Multi-Physics** *(v0.5)*<br>10,200 CFL-stable ($\le 0.42$) transient PDE trajectories, 8 probes, 3 eras, 200 steps | **`Mycelia-Lite`** | **202,131** | Step 67 (`6.55σ`)<br>Step 135 (`2.24σ`) | **95.83%** | **99.6% / 97.5% / 90.4%** | **62.29%** *(90% faulty)* |
-| | `FixedTF` / `FixedJEPA` | 231K / 620K | Fixed | 33.33% / 33.33% | 0% / 0% / 100% | 20.21% / 20.21% |
-| **6-Probe Physical Monitoring** *(v0.4)*<br>9,000 trajectories, irregular $\Delta t$, 3 eras, 200 steps | **`Mycelia v0.4`** | 595,683 | Step 67 (`6.44σ`)<br>Step 134 (`4.10σ`) | **98.75%** | **96.7% / 100.0% / 99.6%** | **86.46%** |
-| **2D Visual Exploration (3-Seed)** *(v0.2)*<br>360° rotations, 2-stage continual learning | **`Mycelia v0.2`** | ~950K (4 cols) | Auto 2→4 cols (3/3) | **72.2%** *(old 74.7%)* | Old 74.7% vs **0.0%** base | 31.3% *(vs 26.7%–29.9%)* |
+| **COMSOL 5.4 Real FEM (5-Seed)** *(v1.1)*<br>180 parametric FEM runs, 8 probes, 360° rotations, 3 eras / 6 regimes | **`Mycelia-Lite`** | **202,131** *(12.4% < TF)* | **5/5 exact `[67, 134]`** | **`92.58 ± 2.60%`**<br>*(v0.6 peak 99.9%)* | Near-zero forgetting | **`70.88 ± 6.09%`** *(90% faulty)* |
+| | `LwF (Oracle)` / `EWC (Oracle)` | 230,694 | Fixed | 37.06% / 33.33% | Severe forgetting | 24.5% / 22.9% |
+| | `FixedTF` / `FixedJEPA` | 231K / 620K | Fixed | 33.33% / 33.33% | 0.0% / 0.0% / 100% | 26.5% / 20.2% |
+| **Real Water-Loop `waico/SKAB` (5-Seed)** *(v1.1)*<br>46,806 1 Hz rows × 8 sensors, held-out experiment CSVs, 2 eras | **`Mycelia-Lite`** | **148.4K avg** *(35.6% < TF)* | **5/5 Era-2 split** | **`78.38 ± 10.03%`**<br>*(v0.6 single 91.56%)* | **`1.00 ± 1.57%` forget**<br>*(26× < sensory-only!)* | **`64.10 ± 9.04%`** *(85% faulty)* |
+| | `LwF` / `EWC` / `FixedTF` / `FixedJEPA` | 231K–620K | Fixed | 49.3%–50.1% | Severe forgetting | 32.5%–43.5% |
+| **GPU 2D ADR-PDE Multi-Physics** *(v0.5)*<br>10,200 CFL-stable ($\le 0.42$) PDE runs, 3 eras | **`Mycelia-Lite`** | **202,131** | Step 67 / 135 | **`95.83%`** | **99.6% / 97.5% / 90.4%** | **`62.29%`** *(vs 20.21%)* |
+
+> **Edge Latency (COMSOL 3-col `Mycelia-Lite`)**: Laptop CPU `B=1` **`6.96 ms` (144 Hz)**, CPU `B=32` **`0.456 ms/sample`**, GPU `B=32` **`0.626 ms/sample`**.
 
 ---
 
-## Visual Showcase (COMSOL 5.4 FEM & Origin 2024 Publication Plots)
+## Visual Showcase (`Origin 2024` 300+ DPI Publication Figures)
 
-### 1. Genuine COMSOL Multiphysics 5.4 Finite-Element 6-Regime Fields & 8 Probes
+### 1. `v2.0` Mainstream AI Benchmark: 10-Era Split-CIFAR-100 & Real RGB Pixel Occlusion
+| 10-Era Split-CIFAR-100 (3-Seed Mean) | Autonomous 1→10 Mitosis & 9 Surprise Pulses |
+| :---: | :---: |
+| <img src="Origin_v20_Fig1_SplitCIFAR100_10Era_Curves.png" width="100%"/> | <img src="Origin_v20_Fig2_CIFAR100_Morphogenesis_DualY.png" width="100%"/> |
+| **Real RGB Pixel Occlusion (Beats Joint MLP at 44%!)** | **5-Seed COMSOL 5.4 FEM vs Oracle EWC / LwF (`v1.1`)** |
+| <img src="Origin_v20_Fig3_CIFAR100_Pixel_Occlusion.png" width="100%"/> | <img src="Origin_v11_Fig1_COMSOL_5Seed_vs_EWC_LwF.png" width="100%"/> |
+
+### 2. Genuine COMSOL 5.4 FEM Fields & Real Industrial `waico/SKAB` Water-Loop Testbed
 <p align="center">
   <img src="v06_comsol_fem_snapshots.png" alt="COMSOL 5.4 FEM 6 Physical Regimes" width="96%"/>
 </p>
 
-### 2. Autonomous Neurogenesis, Zero-Forgetting & Real Water-Loop Testbed (`Origin 2024` 300+ DPI)
-| COMSOL 5.4 FEM Accuracy & Fault Tolerance | COMSOL 5.4 Surprise-Driven Mitosis (1→2→3 Cols) |
+| COMSOL 5.4 Surprise-Driven Mitosis (1→2→3 Cols) | Real `waico/SKAB` Water-Loop (5-Seed vs EWC/LwF) |
 | :---: | :---: |
-| <img src="Origin_v06_Fig1_COMSOL_FEM_Accuracy.png" width="100%"/> | <img src="Origin_v06_Fig3_COMSOL_Morphogenesis_DualY.png" width="100%"/> |
-| **Real `waico/SKAB` Water-Loop Testbed (0.0% Forgetting)** | **Model Size (< FixedTF Line) + Synaptic Pruning Sawtooth** |
-| <img src="Origin_v06_Fig4_SKAB_Real_WaterLoop.png" width="100%"/> | <img src="Origin_v05_Fig4_Lite_Params_And_Synapses.png" width="100%"/> |
+| <img src="Origin_v06_Fig3_COMSOL_Morphogenesis_DualY.png" width="100%"/> | <img src="Origin_v11_Fig2_SKAB_5Seed_vs_EWC_LwF.png" width="100%"/> |
 
-> Native editable COMSOL `.mph` models (`comsol_sim/comsol_regime0..5.mph`) and Origin 2024 `.opju` workbooks (`Mycelia_v06_COMSOL_And_SKAB.opju`, `Mycelia_v05_PDE_Lite.opju`, `Mycelia_v04_200Steps.opju`) are included for full transparency and reproducibility.
+> Native editable Origin 2024 `.opju` workbooks (`Mycelia_v20_SplitCIFAR100.opju`, `Mycelia_v11_SCI_5Seed_Baselines.opju`, `Mycelia_v06_COMSOL_And_SKAB.opju`, `Mycelia_v05_PDE_Lite.opju`) and COMSOL 5.4 `.mph` models (`comsol_sim/comsol_regime0..5.mph`) are included for full transparency.
 
 ---
 
-## Quickstart (30 Seconds, Zero External Data Required)
+## Quickstart & Python Library API
 
-### 1. Install Dependencies
+### 1. Install `mycelia-brain` (`pip install -e .`)
 ```bash
 git clone https://github.com/AllenMengFZ/Mycelia.git
 cd Mycelia
-pip install -r requirements.txt
+pip install -e .                  # Core PyTorch library (physics / custom cortical stems)
+pip install -e ".[vision]"        # Optional: adds torchvision for Split-CIFAR-100 / vision stems
+python -m unittest discover -s tests -v   # Run all 7 core unit tests (~2.5s)
 ```
 
-### 2. Run the 30-Second Live Self-Growing Demo (Works on GPU or CPU)
-```bash
-python quick_demo.py
+### 2. Plug Mycelia into Any Custom Continual-Learning Stream (15 Lines)
+```python
+import torch
+from mycelia import FrozenVisionCorticalStem, MyceliaCorticalBrain
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+brain = MyceliaCorticalBrain(
+    shared_stem=FrozenVisionCorticalStem(patch_dim=384, grid_size=3, include_fovea=True),
+    d_stem=384, d_model=64, ood_dim=48, num_total_classes=100,
+    num_spatial_sensors=9, has_foveal_sensor=True, device=device,
+)
+
+# Stream batches continuously — NEVER pass era IDs or replay old data!
+for step, (patches, global_cls, labels) in enumerate(your_continual_stream, start=1):
+    info = brain.live_one_step(step, {"patches": patches, "global": global_cls}, labels)
+    # info["grew_now"] == 1 whenever Surprise + LIF autonomously sprouts a new cortical column!
+
+# Task-ID-Free inference with automatic unsupervised JEPA bad-patch / faulty-sensor gating:
+preds = brain({"patches": test_patches, "global": test_cls})["preds"]
 ```
-This runs `Mycelia-Lite` vs `FixedTransformer` on the bundled genuine COMSOL 5.4 FEM dataset (`comsol_sim/comsol_fem_180runs_probes.csv`) across 3 unseen eras, printing spontaneous mitosis events, parameter counts, and held-out accuracy live.
 
 ### 3. Reproduce Full Benchmarks
 ```bash
-# v1.1 SCI Q1 Statistical Suite: 5-seed mean±std vs EWC/LwF/FixedTF/FixedJEPA + sensitivity + CPU/GPU latency
+# 30-second zero-setup COMSOL 5.4 FEM live self-growing demo (GPU or CPU)
+python quick_demo.py
+
+# v2.0: 3-Seed 10-Era Split-CIFAR-100 + Real RGB Pixel Occlusion (auto-downloads CIFAR-100 & DINOv2)
+python run_v20_cifar100_benchmark.py --backbone dinov2_vits14 --seeds 2026 2027 2028
+
+# v1.1: 5-Seed SCI Statistical Suite (COMSOL 5.4 + waico/SKAB vs EWC/LwF + latency)
+git clone https://github.com/waico/SKAB.git external_data/SKAB
 python run_v11_sci_reinforcement.py --skab-dir external_data/SKAB/data
 
-# v0.6 Track A: Full 200-step COMSOL 5.4 FEM benchmark (out-of-the-box)
-python run_v06_comsol_skab_experiment.py --skip-skab
-
-# v0.6 Track A + Track B: Include GitHub waico/SKAB real water-loop benchmark
-git clone https://github.com/waico/SKAB.git external_data/SKAB
-python run_v06_comsol_skab_experiment.py --skab-dir external_data/SKAB/data
-
-# v0.5: Full GPU 2D ADR-PDE solver + 200-step Mycelia-Lite comparison
+# v0.5 / v0.6: GPU 2D ADR-PDE & COMSOL 5.4 FEM standalone tracks
 python run_v05_pde_experiment.py
-
-# v0.4: 200-step autonomous evolution on physical + visual worlds
-python autonomous_evolution.py
+python run_v06_comsol_skab_experiment.py --skip-skab
 ```
 
 ---
 
 ## Open-Source Organ Transplants & Attribution
 
-Mycelia stands on the shoulders of three outstanding open-source projects—cleanly audited at the source-code level (see [ANATOMY_AND_TRANSPLANT.md](ANATOMY_AND_TRANSPLANT.md) and [NOTICE.md](NOTICE.md)):
+See [ANATOMY_AND_TRANSPLANT.md](ANATOMY_AND_TRANSPLANT.md) and [NOTICE.md](NOTICE.md) for complete source-level attribution:
 
 | Module in Mycelia | Upstream Open-Source Inspiration | License | What Was Transplanted / Adapted |
 | :--- | :--- | :---: | :--- |
-| `cmp_protocol.py` | [`thousandbrainsproject/tbp.monty`](https://github.com/thousandbrainsproject/tbp.monty) | MIT | Differentiable `CorticalPacket` protocol & E(2) rotation-invariant reference frames |
-| `organs.py` (`EppsPulleyBCSLoss`, `JEPAEnergyOrgan`) | [`facebookresearch/eb_jepa`](https://github.com/facebookresearch/eb_jepa) | Apache-2.0 | Epps-Pulley characteristic-function anti-collapse (BCS) & 1-pass cross-sensor JEPA energy |
-| `organs.py` (`CfCLiquidOrgan`) | [`mlech26l/ncps`](https://github.com/mlech26l/ncps) | Apache-2.0 | Closed-form continuous-time (`CfC`) liquid dynamics & dynamic `synapse_mask` pruning |
-| `mycelia_lite.py` / `mycelia_brain.py` | **Mycelia Original Core** | MIT | Shared frozen stem, Surprise Write-Gate, competence maturation, spontaneous mitosis, Hebbian rewiring & Task-ID-Free energy routing |
-| `v06_real_worlds.py` *(eval loader only)* | [`waico/SKAB`](https://github.com/waico/SKAB) | GPL-3.0 | External real hydraulic benchmark (NOT bundled in this repository; cloned separately by user) |
+| `mycelia/protocol.py` | [`thousandbrainsproject/tbp.monty`](https://github.com/thousandbrainsproject/tbp.monty) | MIT | Differentiable `CorticalPacket` protocol & E(2) rotation-invariant reference frames |
+| `mycelia/organs.py` | [`facebookresearch/eb_jepa`](https://github.com/facebookresearch/eb_jepa) | Apache-2.0 | Epps-Pulley BCS anti-collapse & 1-pass diagonal-masked JEPA energy radar |
+| `mycelia/organs.py` | [`mlech26l/ncps`](https://github.com/mlech26l/ncps) | Apache-2.0 | Closed-form continuous-time (`CfC`) liquid dynamics & dynamic `synapse_mask` pruning |
+| `mycelia/cortical_brain.py` & `lite_brain.py` | **Mycelia Original Core** | MIT | Dual-Channel Surprise + LIF mitosis, write-gate, online replay-free shrinkage whitening & JEPA gating |
+| `mycelia/vision_stem.py` *(eval loader)* | [`facebookresearch/dinov2`](https://github.com/facebookresearch/dinov2) | Apache-2.0 | Optional frozen self-supervised vision foundation stem (downloaded on demand, not bundled) |
+| `v06_real_worlds.py` *(eval loader)* | [`waico/SKAB`](https://github.com/waico/SKAB) | GPL-3.0 | External real water-loop benchmark (NOT bundled in this repo; cloned separately by user) |
 
 ---
 
-## Honest Limitations & Roadmap
+## Honest Limitations & Next Frontiers
 
-We prefer scientific honesty over hype. Current verified boundaries of `Mycelia v1.0`:
-1. **Complex Vision Modality Still Lags Physical Streams**: While `Mycelia` excels on multi-sensor physics, COMSOL FEM, and real industrial streams (`91.6%–98.8%`), high-dimensional 2D visual exploration under severe 85% occlusion currently reaches `31.3%–36.5%` in fully un-intervened autonomous runs (`v0.2`/`v0.4`), indicating that richer visual primary stems (e.g., frozen DINOv2 / ConvNeXt features) are needed for natural images.
-2. **Column Count Scaling**: Each era currently sprouts a ~67K micro-column. Scaling smoothly to 50–100+ eras will benefit from **column merging / sleep-phase consolidation** (distilling older overlapping columns into compact shared attractors).
-3. **Subtle Shift Sensitivity**: Pure unsupervised sensory-manifold surprise triggers cleanly when physical regimes shift noticeably (e.g., COMSOL regimes, SKAB valve throttling), but extremely subtle concept drifts with nearly identical input distributions motivate future integration of biological **prediction-error (dopaminergic RPE) surprise**.
+We value scientific transparency over hype. Verified current boundaries of `Mycelia v2.0`:
+1. **Static Classification vs. Static Lookup Tables**: On clean static Split-CIFAR-100, `Mycelia v2.0 (83.43%)` matches within `0.23%` of a pure static whitened prototype table (`Whitened-NCM-CLS 83.66%`). Mycelia's true structural advantage shines when **dynamical sequence modeling (`CfC`)**, **boundary-free self-growing modularity**, and **localized sensor/pixel corruption** matter — not as a replacement for static lookup tables on clean IID photos.
+2. **Ultra-Long Horizons (50–100+ Eras)**: Growing one `~67K–143K` micro-column per era stays ultra-light up to ~10–20 eras (`1.43M` params), but lifelong 100-era scaling will require **sleep-phase column consolidation / merging** to bound parameter growth sub-linearly.
+3. **Label-Free Embodied Closed-Loop Control (Next Frontier)**: In supervised continual streams, Dual-Channel Surprise pairs unsupervised sensory novelty with pre-update classification RPE. Extending Mycelia to **unlabeled closed-loop robotics / continuous control** (replacing classification RPE with **action-conditioned next-state world-model prediction error**) is our planned next milestone!
 
 ---
 
@@ -138,19 +188,20 @@ We prefer scientific honesty over hype. Current verified boundaries of `Mycelia 
 
 ```text
 Mycelia/
-├── cmp_protocol.py                 # Differentiable Cortical Messaging Protocol (CMP) + E(2) frames
-├── organs.py                       # CfC Liquid Organ + Epps-Pulley BCS + 1-Pass JEPA Energy Radar
-├── mycelia_lite.py                 # Mycelia-Lite core (shared frozen stem + 67K micro-columns + 5 natural laws)
-├── mycelia_brain.py                # Full MyceliaBrain + FixedTransformer / FixedJEPA baselines
-├── pde_world.py                    # CFL-stable GPU 2D ADR-PDE solver + COMSOL CSV loader
-├── v06_real_worlds.py              # COMSOL 5.4 FEM loader + external waico/SKAB read-only loader
-├── quick_demo.py                   # 30-second zero-setup demo on bundled COMSOL 5.4 FEM data
-├── run_v06_comsol_skab_experiment.py  # Full v0.6 dual real-world benchmark
-├── run_v05_pde_experiment.py       # Full v0.5 GPU PDE + parameter weight-loss benchmark
-├── autonomous_evolution.py         # v0.4 200-step autonomous evolution (Physics + Visual)
-├── comsol_sim/                     # COMSOL 5.4 Java source, 6 native .mph models & 180-run probe CSV
-├── assets/mycelia_architecture.png # System architecture & morphogenesis overview diagram
-├── Origin_v06_Fig1~4*.png          # Publication-grade 300+ DPI Origin 2024 figures (+ .opju projects)
+├── pyproject.toml                       # PEP 621 installable package config (`pip install -e .`)
+├── mycelia/                             # Clean self-contained Python library (v2.0)
+│   ├── __init__.py                      # Public API exports
+│   ├── protocol.py                      # CorticalPacket + E(2) rotation-invariant frames
+│   ├── organs.py                        # CfCLiquidOrgan + EppsPulleyBCSLoss + JEPAEnergyOrgan
+│   ├── lite_brain.py                    # MyceliaLiteBrain (v0.5–v1.1 ultra-light edge brain)
+│   ├── cortical_brain.py                # MyceliaCorticalBrain (v2.0 scalable whitened cortical brain)
+│   └── vision_stem.py                   # Frozen DINOv2 / ConvNeXt patch stem + RGB pixel occlusion
+├── tests/test_mycelia_core.py           # 7 automated core unit tests (E(2), JEPA mask, CfC, mitosis)
+├── run_v20_cifar100_benchmark.py        # v2.0 3-seed 10-era Split-CIFAR-100 + RGB occlusion suite
+├── run_v11_sci_reinforcement.py         # v1.1 5-seed COMSOL + SKAB vs EWC/LwF + latency suite
+├── quick_demo.py                        # 30-second zero-setup COMSOL 5.4 FEM live demo
+├── comsol_sim/                          # COMSOL 5.4 Java source, 6 native .mph models & 180-run CSV
+├── Origin_v20_Fig1~3*.png               # Origin 2024 300+ DPI v2.0 figures (+ .opju workbook)
 ├── LICENSE / NOTICE.md / CHANGELOG.md / ANATOMY_AND_TRANSPLANT.md / README_ZH.md
 ```
 
@@ -158,13 +209,12 @@ Mycelia/
 
 ## Citation
 
-If Mycelia inspires your research or engineering project, feel free to cite:
 ```bibtex
 @software{mycelia2026,
   author       = {AllenMengFZ},
   title        = {Mycelia: A Domain-Agnostic, Self-Growing Cortical Framework for Replay-Free Continual Learning},
   year         = {2026},
-  version      = {1.0},
+  version      = {2.0.0},
   url          = {https://github.com/AllenMengFZ/Mycelia}
 }
 ```

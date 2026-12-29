@@ -4,6 +4,20 @@
 
 ---
 
+## [v2.0] — 模块化 PyTorch 开源库（`mycelia/`）+ 10 时代 Split-CIFAR-100（100 类）3 种子攻克与真像素遮挡压测
+- **标准可安装开源库重构**（[pyproject.toml](pyproject.toml)、[mycelia/](mycelia/)、[tests/test_mycelia_core.py](tests/test_mycelia_core.py)）：
+  - 将全部核心器官与大脑内核整理为自包含、支持 `pip install -e .` 的 `mycelia` 包（`protocol.py`、`organs.py`、`lite_brain.py`、`cortical_brain.py`、`vision_stem.py`），原顶层脚本保留 100% 向后兼容薄封装；
+  - 新增 7 项核心自动化单元测试（严格验证 E(2) 360° 旋转平移不变性 `<1e-4`、JEPA 对角掩码零自泄露、CfC 剪枝、BCS 防塌缩、v1.1 兼容性与 v2.0 自主分裂白化），2.5 秒全绿通过。
+- **高维多柱架构突破（`MyceliaCorticalBrain`）**：
+  1. **通用底座在线无回放白化路由**：各微柱在自身生命期内仅累积紧致 $D\times D$ 类内散度统计量（零旧图存储），实时合并全局白化算子 $W=\Sigma_{\text{reg}}^{-1/2}$，彻底消除 10 柱“黑洞柱吞噬”（无 Task-ID 路由精度由 `v1.1` 的 `56.27%` 飙升至 **`84.72%`**，10 柱负载均衡在 `933–1,058 / 1,000`）；
+  2. **保前景 33% 下分位数 JEPA 坏块雷达**：把 50% 中位数门控升级为抗 44%+ 重度遮挡的 33% 下分位数 + 自然流形离群协同门控，兼顾纯净前景零误伤与重度遮挡块自动抑制；
+  3. **轻量化 10 柱扩展**：单微柱仅 ~143K 参数，长满 10 根完整皮层柱总计 **`1.43M`**（比 `DINOv2-ViT-S/14` 轻 15 倍）。
+- **10 时代 Split-CIFAR-100（100 类，3 随机种子 `2026~2028`）实测战绩**（[run_v20_cifar100_benchmark.py](run_v20_cifar100_benchmark.py)）：
+  - **自主分裂稳定性**：3/3 种子全部 **9/9 精准触发 `1 → 10` 柱自发分裂（27/27 零漏裂、零误裂、0 时代边界信号）**；
+  - **纯净 100 类精度**：`Mycelia v2.0 (Foveal10)` **`83.43 ± 0.11%`**（较 `v1.1` `55.98%` **`+27.45%`**，大幅领先上帝边界 `LwF 14.34% / EWC 10.06% / Naive 9.86%` 与 `NCM-CLS 81.25%`，逼平静态白化表 `Whitened-NCM-CLS 83.66%`；Era 1 `85.5%` vs Era 10 `86.2%` 几乎零遗忘）；
+  - **真 RGB 像素块遮挡压测**：33.3% / 44.4% 原始 RGB 区域被黑块/噪点毁损后，无监督 JEPA 雷达自动将遮挡块权重压低 **`9.10× / 4.31×`**，`Foveal10` 取得 **`66.20 ± 0.09% / 57.18 ± 0.23%`**（**44% 遮挡下反超全量混训的非持续学习 `Joint Upper-Bound MLP 54.66%` 高达 `+2.52%`**）；纯 9 块空间版 `Mycelia v2.0 (9-Patch)` 在 33%/44% 遮挡下（`62.61% / 51.92%`）全面反超同源 `Whitened-NCM-PatchAvg (62.29% / 50.99%)`，关掉 JEPA 门控消融即掉点 `-1.72% / -3.13%`。
+- **Origin 2024 出版级交付**：`Origin_v20_Fig1_SplitCIFAR100_10Era_Curves.png`、`Origin_v20_Fig2_CIFAR100_Morphogenesis_DualY.png`、`Origin_v20_Fig3_CIFAR100_Pixel_Occlusion.png` 及原生工程 `Mycelia_v20_SplitCIFAR100.opju`。
+
 ## [v1.1] — 双通道自由能惊喜度（感官流形 + 多巴胺 RPE）+ 生物 LIF 漏积分 + 5 种子 SCI Q1 统计套件
 - **核心算法升级**（[mycelia_lite.py](mycelia_lite.py)，依然 100% 无 Task ID、无阶段边界、零旧数据回放）：
   1. **真正生物 LIF 漏积分点火器（Leaky Integrate-and-Fire）**：将原滑动平均蓄水池升级为 $R_t = 0.75\,R_{t-1} + \max(0, S_{\text{total}} - \tau_{\text{base}})$，数学上彻底消除原 EMA 公式的渐近上限死锁盲区；

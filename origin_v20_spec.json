@@ -1,0 +1,107 @@
+{
+  "output_dir": ".",
+  "opju_name": "Mycelia_v20_SplitCIFAR100.opju",
+  "books": [
+    {
+      "name": "C100ERA",
+      "csv": "v20_cifar100_era_curves.csv",
+      "col_names": {
+        "1": "Sequential Era (10 New Classes / Era)",
+        "3": "Mycelia v2.0 Foveal10 (0-Boundary, 1.43M)",
+        "5": "Mycelia v2.0 9-Patch (0-Boundary, 1.43M)",
+        "7": "Mycelia v1.1 Direct Port (1.33M)",
+        "9": "Whitened-NCM (DINOv2 CLS, Static)",
+        "13": "NCM (DINOv2 CLS, Static)",
+        "15": "LwF (Oracle Boundary)",
+        "17": "EWC (Oracle Boundary)"
+      }
+    },
+    {
+      "name": "C100MOR",
+      "csv": "v20_cifar100_morphogenesis.csv",
+      "col_names": {
+        "1": "Streaming Step (39 Steps / Era, Zero Boundary Signals)",
+        "3": "Dual-Channel Free-Energy Surprise (sigma)",
+        "5": "Active Cortical Micro-Columns (Auto 1 -> 10)"
+      }
+    },
+    {
+      "name": "C100OCC",
+      "csv": "v20_cifar100_occlusion_bars.csv",
+      "col_names": {
+        "1": "Occluded Raw RGB Image Area (%)",
+        "2": "Mycelia v2.0 Foveal10 (+JEPA Gate)",
+        "3": "Mycelia v2.0 9-Patch (+JEPA Gate)",
+        "5": "Whitened-NCM (DINOv2 CLS)",
+        "7": "NCM (DINOv2 CLS)",
+        "8": "Joint Upper-Bound MLP (Non-CL)",
+        "9": "Mycelia v1.1 (Direct Port)"
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "name": "v20_Fig1_C100Era",
+      "filename": "Origin_v20_Fig1_SplitCIFAR100_10Era_Curves",
+      "book": "C100ERA",
+      "x_col": 1,
+      "y_cols": [3, 9, 5, 7, 15, 17],
+      "colors": [10, 8, 4, 15, 2, 1],
+      "widths": [2200, 1600, 1700, 1600, 1500, 1400],
+      "dashes": [0, 1, 0, 0, 1, 2],
+      "x_label": "Sequential Era on Split-CIFAR-100 (3-Seed Mean)",
+      "y_label": "Held-Out Seen-Class Accuracy (%)",
+      "x_range": [0.8, 10.3, 1],
+      "y_range": [0, 105, 20],
+      "vlines": [],
+      "hlines": [],
+      "legend_pos": [6.8, 42],
+      "legend_fsize": 10,
+      "right_y": null
+    },
+    {
+      "name": "v20_Fig2_C100Mor",
+      "filename": "Origin_v20_Fig2_CIFAR100_Morphogenesis_DualY",
+      "book": "C100MOR",
+      "x_col": 1,
+      "y_cols": [5],
+      "colors": [4],
+      "widths": [2000],
+      "dashes": [0],
+      "x_label": "Streaming Step on Split-CIFAR-100 (0 Era Signals)",
+      "y_label": "Active Cortical Micro-Columns (Count)",
+      "x_range": [0, 395, 50],
+      "y_range": [0, 11.8, 2],
+      "vlines": [39.5, 78.5, 117.5, 156.5, 195.5, 234.5, 273.5, 312.5, 351.5],
+      "hlines": [],
+      "legend_pos": [105, 10.7],
+      "legend_fsize": 10,
+      "right_y": {
+        "y_col": 3,
+        "y_range": [0, 7.2, 1],
+        "color": 2,
+        "width": 1400,
+        "legend_pos": [125, 5.7]
+      }
+    },
+    {
+      "name": "v20_Fig3_C100Occ",
+      "filename": "Origin_v20_Fig3_CIFAR100_Pixel_Occlusion",
+      "book": "C100OCC",
+      "x_col": 1,
+      "y_cols": [2, 5, 7, 8, 3, 9],
+      "colors": [10, 8, 4, 1, 15, 2],
+      "widths": [2200, 1600, 1600, 1600, 1600, 1500],
+      "dashes": [0, 1, 0, 2, 0, 1],
+      "x_label": "Real RGB Pixel-Occluded Image Area (%)",
+      "y_label": "100-Class Held-Out Accuracy (%)",
+      "x_range": [-2, 48, 10],
+      "y_range": [18, 95, 15],
+      "vlines": [],
+      "hlines": [],
+      "legend_pos": [12.0, 31.0],
+      "legend_fsize": 10,
+      "right_y": null
+    }
+  ]
+}
