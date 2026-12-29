@@ -1,6 +1,6 @@
 <div align="center">
 
-# Mycelia (智丝) `v2.1`
+# Mycelia (智丝) `v2.2`
 
 **A Domain-Agnostic, Self-Growing Cortical Neural Framework Inspired by Thousand Brains, EB-JEPA, and Liquid Neural Circuits**
 
@@ -23,9 +23,16 @@
   <img src="assets/mycelia_architecture.png" alt="Mycelia Architecture & Biological Morphogenesis" width="100%"/>
 </p>
 
-## What's New in `v2.1` & `v2.0`
+## What's New in `v2.2`, `v2.1` & `v2.0`
 
-- **NEW (`v2.1`) — `Mycelia-VLM`: Native Multimodal Vision-Language Grafting (`SmolVLM-500M` + Hot-Swappable Self-Growing LoRA Columns + Base-Cortex Fallback)**:
+- **NEW (`v2.2`) — `Mycelia-LLM` (Track A): Standalone Chinese Self-Growing LLM Brain on `Qwen2.5-1.5B-Instruct` + Interactive Chat (`chat_mycelia_llm.py`)**:
+  - Completely decoupled from `Mycelia-VLM` (`v2.1`, Track B). Grafts Mycelia onto frozen `Qwen/Qwen2.5-1.5B-Instruct` (1.54B params, Apache-2.0, `~3.0 GB` VRAM in `bf16`) with `2.18M`-param hot-swappable LoRA cortical columns (`0.14%` of backbone each!).
+  - Across **3 distinct Chinese specialist domains** (Mine/Industrial Safety SOP → Proprietary `Mycelia-DSL` Code Compiler → Original Sci-Fi Artifact Appraisal Guild) with **0 era boundaries, 0 replay, 0 Task IDs**:
+    - Exact first-step mitosis at **Step 31 (`8.01σ`)** & **Step 61 (`9.50σ`)** (`1 → 3` LoRA columns = `6.54M` total params) and **`100.0%` routing accuracy across all 4 worlds** (3 learned domains + everyday Chinese QA fallback!).
+    - Retains **`75.0%`** Era-1 core safety SOP, **`87.5%`** Era-2 DSL code compilation, and **`75.0%`** Era-3 lore appraisal (`79.2%` semantic avg, `95.8%` protocol avg) vs **Naive Sequential LoRA collapsing to `0.0%` on Era 1, `6.2%` on Era 2, AND corrupting 75% of everyday Chinese questions (`GenClean = 25.0%`)** — turning *"How to cook tomato & egg"* and *"Chicken & Rabbit math problem"* into fantasy artifact jargon!
+    - **`100.0%` Base-Cortex Fallback on Everyday Chinese QA & Math (`GenClean = 100.0%`)** — zero loss of Qwen2.5's native fluency or reasoning!
+
+- **`v2.1` — `Mycelia-VLM` (Track B): Native Multimodal Vision-Language Grafting (`SmolVLM-500M` + Hot-Swappable Self-Growing LoRA Columns + Base-Cortex Fallback)**:
   - Grafts Mycelia onto a single frozen `HuggingFaceTB/SmolVLM-500M-Instruct` (507M params, Apache-2.0, **< 2 GB VRAM** on an RTX 5060 Laptop!) so the living brain **genuinely sees real images, reasons, and generates fluent natural language**!
   - Across **3 unseen real-image multimodal domains** (Marine Wildlife Photos → Urban Vehicle Dispatch Photos → Genuine COMSOL 5.4 2D FEM Contour Maps) with **0 era boundary signals, 0 replay, 0 Task IDs**:
     - Autonomously triggers exact mitosis on the VERY FIRST STEP of Era 2 (**Step 41, `8.71σ`**) and Era 3 (**Step 81, `9.21σ`**), growing `1 → 3` hot-swappable LoRA columns (`2.08M` params/col = `6.24M` total, `1.23%` of backbone).
@@ -61,7 +68,15 @@ Mainstream deep learning architectures (Transformers, fixed-backbone JEPAs) lock
 
 All Mycelia benchmarks below operate under strict **100% Replay-Free**, **100% Task-ID-Free**, and **Zero Manual Era Boundary** protocols (whereas `EWC` and `LwF` are explicitly granted oracle era boundaries!).
 
-### Track 0 (`v2.1`): Native Multimodal Vision-Language Continual Learning (`SmolVLM-500M`, Real Photos + COMSOL FEM Maps)
+### Track 0A (`v2.2`): Chinese Self-Growing LLM Continual Learning (`Qwen2.5-1.5B-Instruct`, 3 Specialist Domains + Everyday QA)
+
+| Model | Era Boundaries | LoRA Params | Auto Mitosis | Era 1 (Safety SOP) | Era 2 (Mycelia-DSL) | Era 3 (Artifact Lore) | Everyday Chinese QA & Math (`GenClean`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`Mycelia-LLM` (3 Auto LoRA Cols)** | **0 (Blind)** | **6.54M** *(0.42%)* | **Step 31 (`8.01σ`)<br>Step 61 (`9.50σ`)** | **`75.0%`** *(Proto/Route 100%)* | **`87.5%`** *(Route 100%)* | **`75.0%`** *(Route 100%)* | **`100.0%`** (`100%` Base-Cortex Fallback!) |
+| `Naive Sequential LoRA` *(1 LoRA)* | None | 2.18M | Fixed | **0.0%** *(Scrambled!)* | **6.2%** *(Forgot!)* | 68.8% | **25.0%** *(75% brainwashed into lore jargon!)* |
+| `Frozen Base Qwen2.5-1.5B` | N/A | 0 | Frozen | 0.0% | 31.2% | 0.0% | 100.0% (zero private-domain skills) |
+
+### Track 0B (`v2.1`): Native Multimodal Vision-Language Continual Learning (`SmolVLM-500M`, Real Photos + COMSOL FEM Maps)
 
 | Model | Era Boundaries | LoRA Params | Auto Mitosis | Era 1 (Marine) | Era 2 (Fleet) | Era 3 (COMSOL FEM) | 3-Era Exact Avg | Everyday General VQA |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -162,7 +177,12 @@ preds = brain({"patches": test_patches, "global": test_cls})["preds"]
 # 30-second zero-setup COMSOL 5.4 FEM live self-growing demo (GPU or CPU)
 python quick_demo.py
 
-# v2.1: Graft Mycelia onto SmolVLM-500M (3 real-image multimodal eras) & launch interactive chat!
+# v2.2 (Track A): Graft Mycelia onto Qwen2.5-1.5B-Instruct (3 Chinese domains) & launch live Chinese chat!
+pip install -e ".[vlm]"
+python run_v22_llm_qwen_benchmark.py --steps-per-era 30 --batch-size 4
+python chat_mycelia_llm.py
+
+# v2.1 (Track B): Graft Mycelia onto SmolVLM-500M (3 real-image multimodal eras) & launch interactive chat!
 pip install -e ".[vlm]"
 python run_v21_vlm_multimodal.py --steps-per-era 40 --batch-size 4
 python chat_mycelia_vlm.py

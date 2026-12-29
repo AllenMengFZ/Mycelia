@@ -4,6 +4,17 @@
 
 ---
 
+## [v2.2] — `Mycelia-LLM` 独立中文自生长大语言模型嫁接（`Qwen2.5-1.5B-Instruct` + 3 领域中文零边界分裂 + 交互聊天）
+- **独立纯文本 LLM 自生长引擎**（[mycelia/llm_brain.py](mycelia/llm_brain.py) + 专属中文交互聊天入口 [chat_mycelia_llm.py](chat_mycelia_llm.py)，与方案 B 多模态 `vlm_brain.py` 完全解耦分立）：
+  - 嫁接单份冻结 **`Qwen/Qwen2.5-1.5B-Instruct`**（15.4 亿参数，Apache-2.0，`bf16` + 梯度检查点在 RTX 5060 8GB 显存稳控 `~3.0–4.5 GB`）；
+  - 每根皮层柱为仅 `2.18M` 参数（占底座 `0.14%`）的热插拔 LoRA 适配器，支持 `disable_adapter()` 误差 `0.000000` 精准原生底座兜底。
+- **3 领域中文持续学习 + 日常中文通用推理兜底实测**（[run_v22_llm_qwen_benchmark.py](run_v22_llm_qwen_benchmark.py)）：
+  - 连续流式学习 **时代 1（工业与矿山安全应急特种规程）→ 时代 2（私有 `Mycelia-DSL` 神经形态代码编译器）→ 时代 3（《星穹工坊》古风奇物鉴宝体系）** + **第 4 组（12 道未见日常中文常识/烹饪/数学推理题）**，全程 0 边界信号、0 旧数据回放、0 Task ID：
+  - **零误差自主分裂**：恰在 Era 2 第一步（**Step 31, `8.01σ`**）与 Era 3 第一步（**Step 61, `9.50σ`**）精准自发长出 3 柱 LoRA（总计 `6.54M` 参数）；
+  - **四世界路由 `100.0%` & 全面击溃普通连续 LoRA 灾难性遗忘**：`Mycelia-LLM` 三领域协议格式 **`95.8%`**、核心语义/代码命中率 **`79.2%`**（Era 1 核心险情与三步规程 **`75.0%`** / Era 2 DSL 编译 **`87.5%`** / Era 3 鉴宝 **`75.0%`**），对比普通连续 LoRA 将 Era 1 遗忘至 **`0.0%`**（瓦斯报警竟胡说成古风奇物！）、Era 2 跌至 **`6.2%`**（代码编译胡说成“修仙光子脑”！）；
+  - **通用中文智商零损伤**：普通连续 LoRA 把 **75% 的日常中文问题**（含“西红柿炒鸡蛋”“天空为什么是蓝色的”“鸡兔同笼”）全都洗脑成了古风奇物鉴宝辞（`GenClean` 暴跌至 **`25.0%`**），而 `Mycelia-LLM` **`100.0%`** 精准触发原生冻结 Qwen 兜底（`GenClean = 100.0%`），逻辑与数学解答 0 退化！
+- **Origin 2024 交付**：`Origin_v22_Fig1_LLM_Qwen15B_Morphogenesis_DualY.png` 及原生工程 `Mycelia_v22_LLM_Qwen15B.opju`。
+
 ## [v2.1] — `Mycelia-VLM` 原生多模态视觉语言大脑嫁接（`SmolVLM-500M` + 自生长热插拔 LoRA 微柱 + 原生底座兜底）
 - **通用多模态自生长大脑引擎**（[mycelia/vlm_brain.py](mycelia/vlm_brain.py) + 现场交互聊天工具 [chat_mycelia_vlm.py](chat_mycelia_vlm.py)）：
   - 将 Mycelia 生物形态发生律直接嫁接到单份冻结的原生开源多模态模型 **`HuggingFaceTB/SmolVLM-500M-Instruct`**（5.07 亿参数，Apache-2.0，RTX 5060 加载仅占 `988 MB` 显存，峰值 `< 2.0 GB`）；

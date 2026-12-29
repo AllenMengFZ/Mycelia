@@ -32,6 +32,10 @@
 - **Modifications**: 封装为支持批量多传感器轨迹并行推进及动态稀疏修剪的轻量皮层柱动力学单元 `CfCLiquidOrgan`（见 `organs.py`）。
 
 ## 4. External Open-Source Evaluation Benchmarks & Optional Foundation Backbones (外部开源评测基准与可选基础底座声明)
+- **Alibaba Qwen Team — `Qwen2.5-1.5B-Instruct` (Open Chinese/Multilingual LLM Backbone)**
+  - **Repository**: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+  - **License**: Apache License, Version 2.0
+  - **Usage**: 在 `mycelia/llm_brain.py`、`run_v22_llm_qwen_benchmark.py` 与 `chat_mycelia_llm.py` 中作为可选冻结语言模型底座按需下载至 `.gitignore` 忽略目录 `external_data/models/`，本仓库不分发模型权重文件。
 - **HuggingFaceTB — `SmolVLM-500M-Instruct` (Open Multimodal Vision-Language Foundation Backbone)**
   - **Repository**: https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct
   - **License**: Apache License, Version 2.0

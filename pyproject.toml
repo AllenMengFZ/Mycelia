@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mycelia-brain"
-version = "2.1.0"
+version = "2.2.0"
 description = "Mycelia (智丝): A Domain-Agnostic, Self-Growing Cortical Neural Framework for Replay-Free, Task-ID-Free Continual Learning"
 readme = "README.md"
 license = { file = "LICENSE" }

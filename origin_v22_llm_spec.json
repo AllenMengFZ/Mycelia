@@ -1,0 +1,71 @@
+{
+  "output_dir": ".",
+  "opju_name": "Mycelia_v22_LLM_Qwen15B.opju",
+  "books": [
+    {
+      "name": "LLMMOR",
+      "csv": "v22_llm_morphogenesis.csv",
+      "col_names": {
+        "1": "Chinese LLM Streaming Step (0 Era Signals)",
+        "3": "Dual-Channel Free-Energy Surprise (sigma)",
+        "7": "Active LoRA Cortical Columns (Auto 1 -> 3)"
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "name": "v22_Fig1_LLMMor",
+      "filename": "Origin_v22_Fig1_LLM_Qwen15B_Morphogenesis_DualY",
+      "book": "LLMMOR",
+      "x_col": 1,
+      "y_cols": [
+        7
+      ],
+      "colors": [
+        4
+      ],
+      "widths": [
+        2200
+      ],
+      "dashes": [
+        0
+      ],
+      "x_label": "Streaming Step on Qwen2.5-1.5B (Safety -> DSL -> Lore)",
+      "y_label": "Active LoRA Cortical Columns (Count)",
+      "x_range": [
+        0,
+        95,
+        15
+      ],
+      "y_range": [
+        0,
+        4.2,
+        1
+      ],
+      "vlines": [
+        30.5,
+        60.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        26,
+        3.85
+      ],
+      "legend_fsize": 10,
+      "right_y": {
+        "y_col": 3,
+        "y_range": [
+          0,
+          12.5,
+          2
+        ],
+        "color": 2,
+        "width": 1600,
+        "legend_pos": [
+          28,
+          9.8
+        ]
+      }
+    }
+  ]
+}
