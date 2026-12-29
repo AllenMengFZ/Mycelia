@@ -14,17 +14,23 @@
 
 ## 二、为什么说它是“通识性”的？
 
-`mycelia_brain.py` 中的 `MyceliaBrain` **不含任何“图片”“像素”“波形”硬编码**。只需在 `worlds.py` 中写一个不到 20 行的极简 `SensorAdapter` 将观测打包为统一 `CorticalPacket`，同一个大脑内核即可无缝运行在：
+`mycelia_brain.py` / `mycelia_lite.py` 中的核心大脑**不含任何“图片”“像素”“波形”硬编码**。只需编写不到 20 行的极简 `SensorAdapter` / `SensorStem` 将观测打包为统一 `CorticalPacket`，同一个大脑内核即可无缝运行在：
 1. **世界 1（2D 视觉局部探索）**：360° 旋转、大块遮挡、Stage 1→2 严禁复习旧类的持续学习；
-2. **世界 2（6 测点多物理场连续监测）**：不规则连续采样 $\Delta t$、单/双故障探头注入、Stage 1→2 新异常突变工况持续学习。
+2. **世界 2（6 测点多物理场连续监测）**：不规则连续采样 $\Delta t$、单/双故障探头注入、多纪元新异常突变工况持续学习；
+3. **世界 3（v0.5 真实 2D 偏微分方程多物理场，`pde_world.py`）**：严格满足 $\text{CFL}\le 0.42$ 的 2D 达西渗流-对流扩散反应（ADR-PDE）GPU 瞬态求解器（8 空间探针、360° 任意流向旋转、90% 故障探头注入），内置 `load_comsol_probe_csv()` 可直接对接真实 COMSOL 5.4+ 探针导出 CSV！
 
 ## 三、快速运行与查看
 
+- **v0.5 真实 2D PDE 多物理场 + `Mycelia-Lite` 轻量化自生长（最新里程碑！）**：
+  - 核心代码：`pde_world.py`（2D ADR-PDE 求解器 + COMSOL CSV 接口）、`mycelia_lite.py`（共享冻结底座 + 极轻微柱，3 柱总计仅 202K 参数，轻于 231K 的 FixedTransformer 与 620K 的 FixedJEPA）、`run_v05_pde_experiment.py`
+  - 6 工况真实物理场云图与 8 探针布设：**`v05_pde_field_snapshots.png`**
+  - 原生 Origin 2024 工程（双击可直接二次编辑/导出 EPS/PDF/TIFF）：**`Mycelia_v05_PDE_Lite.opju`**
+  - 4 张 3216×2461 白底出版级科研图：`Origin_v05_Fig1_PDE_200Step_Accuracy.png`、`Origin_v05_Fig2_PDE_3Era_Retention.png`、`Origin_v05_Fig3_PDE_Morphogenesis_DualY.png`、`Origin_v05_Fig4_Lite_Params_And_Synapses.png`
+  - 一键复现：`python run_v05_pde_experiment.py`（RTX 5060 全程约 2.5 分钟），并用 `origin_v05_spec.json` 触发 Origin 自动出图；
 - **阶段对照总看板**：双击 **`dashboard.html`**；
 - **v0.4 200 步长周期自然无干预演化（困惑写保护 + Origin 2024 出版级曲线）**：
   - 数据表：`autonomous_physics_200steps.csv`、`autonomous_visual_200steps.csv`（单世界 9,000 条流 × 200 密集步）
-  - 原生 Origin 2024 工程（双击可直接二次精修/导出 EPS/PDF/TIFF）：**`Mycelia_v04_200Steps.opju`**
-  - 4 张 3216×2461 超清白底科研图：`Origin_v04_Fig1_Physics_200Step_Accuracy.png`、`Origin_v04_Fig2_Physics_3Era_Retention.png`、`Origin_v04_Fig3_Physics_Morphogenesis_DualY.png`、`Origin_v04_Fig4_Visual_200Step_CatchUp.png`
-  - 复现 200 步实验：`python autonomous_evolution.py`；复现 Origin Skill 自动出图：传入 `origin_v04_spec.json` 调用 `origin_plot_template.ps1`；
-- **Git 版本历史**：本项目已建规范本地 Git 仓库（`v0.1` → `v0.2` → `v0.3` → `v0.4`），可用 `SourceGit` 或 `GitHub Desktop` 直接打开查看每次架构改动与实验对比（详见 [CHANGELOG.md](CHANGELOG.md)）；
+  - 原生 Origin 2024 工程：**`Mycelia_v04_200Steps.opju`**
+  - 4 张超清白底科研图：`Origin_v04_Fig1~4*.png`
+- **Git 版本历史**：本项目已建规范本地 Git 仓库（`v0.1` → `v0.2` → `v0.3` → `v0.4` → `v0.5`），可用 `SourceGit` 或 `GitHub Desktop` 直接打开查看每次架构改动与实验对比（详见 [CHANGELOG.md](CHANGELOG.md)）；
 - 一键重新在 RTX 5060 GPU 上复现双世界 3 种子阶段对比实验：双击 **`一键运行Mycelia实验.bat`**。

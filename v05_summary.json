@@ -1,0 +1,50 @@
+{
+  "version": "v0.5",
+  "world": "2D Advection-Diffusion-Reaction + Darcy Seepage PDE (8 Probes, COMSOL-compatible)",
+  "runtime_sec": 141.58,
+  "params": {
+    "mycelia_lite_init_1col": 68017,
+    "mycelia_lite_final_grown": 202131,
+    "fixed_transformer": 230694,
+    "fixed_jepa": 619782,
+    "reduction_vs_fixed_tf_pct": 12.4,
+    "reduction_vs_fixed_jepa_pct": 67.4
+  },
+  "mitosis_events": [
+    {
+      "step": 67,
+      "new_col_id": 1,
+      "num_columns": 2,
+      "surprise": 6.547,
+      "total_params": 135074
+    },
+    {
+      "step": 135,
+      "new_col_id": 2,
+      "num_columns": 3,
+      "surprise": 2.243,
+      "total_params": 202131
+    }
+  ],
+  "final_row": {
+    "Step": 200,
+    "Era": 3,
+    "MyceliaLite_Seen_Avg": 95.83,
+    "FixedTF_Seen_Avg": 33.33,
+    "FixedJEPA_Seen_Avg": 33.33,
+    "MyceliaLite_Era1": 99.58,
+    "MyceliaLite_Era2": 97.5,
+    "MyceliaLite_Era3": 90.42,
+    "MyceliaLite_Fault": 62.29,
+    "FixedTF_Fault": 20.21,
+    "FixedJEPA_Fault": 20.21,
+    "Global_Surprise": 0.0439,
+    "Surprise_Pool": 0.0,
+    "Write_Protected": 0,
+    "Num_Columns": 3,
+    "Total_Params_K": 202.13,
+    "Edge_Density_Pct": 0.0,
+    "Liquid_Synapse_Pct": 92.34,
+    "Emb_Std": 1.0354
+  }
+}

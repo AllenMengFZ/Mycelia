@@ -4,6 +4,20 @@
 
 ---
 
+## [v0.5] — 真实 2D 偏微分方程（ADR-PDE）多物理场 + Mycelia-Lite 极轻量化内核（比固定基线更小！）
+- **真实 2D 物理场引擎（COMSOL 探针格式完全兼容）**（[pde_world.py](pde_world.py)）：
+  - 在 RTX 5060 GPU 上批量求解真实 2D 达西渗流-对流扩散反应偏微分方程（$\partial C/\partial t + \mathbf{u}\cdot\nabla C = D\nabla^2 C - \lambda C + S$），采用自适应内子步严格锁定全局 $\text{CFL} \le 0.42$（彻底消除高网格显式数值振荡），4.6 秒解出 10,200 条真实瞬态物理场；
+  - 空间布设 8 个物理探针（Domain Point Probes），按不规则连续时间步 $\Delta t$ 采集 $[C, |\nabla C|, \partial C/\partial t]$ 三通道数据，涵盖 3 纪元 6 种真实工况（稳态渗流、周期入口扩散、吸附层饱和穿透波、内部裂隙单点泄漏、双源交叉羽团污染、防渗墙边界击穿激波），叠加 360° 任意流向旋转与 90% 概率 1~2 探头故障注入；
+  - 内置 `load_comsol_probe_csv()` 通用解析器，可直接无缝读取 COMSOL 5.4+ 导出的探针 CSV 表格，并自动生成 6 工况物理场云图 [v05_pde_field_snapshots.png](v05_pde_field_snapshots.png)。
+- **Mycelia-Lite 极轻量化自生长内核**（[mycelia_lite.py](mycelia_lite.py)）：
+  - 提出**“共享冻结初级感官底座 + 极轻皮层微柱（`d_model=48`, `ood_dim=16`）”**减重机制：第 1 根种子柱发育成熟后，自动锁定共享初级感官底座（`PDESensorStem` 仅 ~1.2K 参数），后续每分裂一根极轻微柱仅增 ~67K 参数；
+  - 完整继承 v0.4 的无干预自然律（能力驱动成熟 + 困惑写保护 + 连续突触代谢剪枝）。
+- **实测重大里程碑（200 步全自动 PDE 演化，100% Replay-Free & Task-ID-Free）**：
+  - **结构与参数量反杀**：从初始 1 柱 **68,017** 参数出发，在 Step 67（Era 2 到来，`6.55σ`）与 Step 135（Era 3 到来后经 Step 134 写保护蓄水溢出，`2.24σ`）零误判精准自发分裂 2 次，最终长成 3 柱总参数量仅 **202,131**——**甚至比固定结构 `FixedTransformer`（230,694）轻 12.4%，比 `FixedJEPA`（619,782）轻 67.4%（轻 3 倍以上）！**
+  - **三纪元抗遗忘全面碾压**：Step 200 终态 **Era 1 = `99.58%` / Era 2 = `97.50%` / Era 3 = `90.42%`**，全局综合 **`95.83%`**（`FixedTransformer` 与 `FixedJEPA` 均塌缩至 **`33.33%`**，净胜 **`+62.50%`**）；
+  - **重度故障探头鲁棒性**：90% 样本含 1~2 个坏探头下达到 **`62.29%`**（峰值 ~68%），为固定基线（均为 **`20.21%`**）的 **3 倍以上（`+42.08%`）**；表征标准差 `Emb_Std = 1.0354`（零塌缩），活跃液态突触自然代谢至 `92.34%`。
+- **Origin 2024 出版级科研交付**：通过 `origin_v05_spec.json` 调用永久 `origin-scientific-plotting` Skill 自动生成 4 张 3216×2461 白底科研图（`Origin_v05_Fig1~4*.png`）及可编辑原生工程 `Mycelia_v05_PDE_Lite.opju`。
+
 ## [v0.4] — 能力驱动成熟 + 困惑写保护 (Surprise Write-Gate) + 200 步长周期自然演化
 - **核心自然律升级**（[autonomous_evolution.py](autonomous_evolution.py)，依然 100% 无阶段通知 / 无 Task ID / 零旧数据回放）：
   1. **能力驱动成熟律（Competence-Based Maturation）**：柱子须同时满足基础发育期与近期在线掌握度达标才进入成熟态，让慢学习模态拥有足够发育时间，避免未学会前提前误分裂。

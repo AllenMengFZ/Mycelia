@@ -1,0 +1,238 @@
+{
+  "output_dir": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架",
+  "opju_name": "Mycelia_v05_PDE_Lite.opju",
+  "books": [
+    {
+      "name": "PDE200",
+      "csv": "C:\\Users\\18036\\Desktop\\Mycelia-智丝通识自生长框架\\v05_pde_200steps.csv",
+      "col_names": {
+        "1": "Evolution Step",
+        "3": "Mycelia-Lite v0.5 (202K)",
+        "4": "Fixed Transformer (231K)",
+        "5": "Fixed JEPA (620K)",
+        "6": "Era 1: Darcy & Inlet Diffusion",
+        "7": "Era 2: Breakthrough & Crack Leak",
+        "8": "Era 3: Dual Plume & Breach Shock",
+        "9": "Mycelia-Lite (Faulty Probes)",
+        "10": "Fixed TF (Faulty Probes)",
+        "12": "Global Surprise (sigma)",
+        "15": "Living Lite Columns",
+        "16": "Total Parameters (K)",
+        "18": "Active CfC Synapses (%)"
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "name": "v05_Fig1_PDEAcc",
+      "filename": "Origin_v05_Fig1_PDE_200Step_Accuracy",
+      "book": "PDE200",
+      "x_col": 1,
+      "y_cols": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "colors": [
+        10,
+        1,
+        4,
+        8
+      ],
+      "widths": [
+        1800,
+        1400,
+        1400,
+        1600
+      ],
+      "dashes": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "x_label": "Autonomous PDE Evolution Step (200 Windows, 9000 PDE Runs)",
+      "y_label": "Task-ID-Free Accuracy (%)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        0,
+        114,
+        20
+      ],
+      "vlines": [
+        66.5,
+        133.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        146,
+        22
+      ],
+      "legend_fsize": 12,
+      "right_y": null
+    },
+    {
+      "name": "v05_Fig2_PDEEra",
+      "filename": "Origin_v05_Fig2_PDE_3Era_Retention",
+      "book": "PDE200",
+      "x_col": 1,
+      "y_cols": [
+        6,
+        7,
+        8
+      ],
+      "colors": [
+        4,
+        8,
+        10
+      ],
+      "widths": [
+        1800,
+        1800,
+        1800
+      ],
+      "dashes": [
+        0,
+        0,
+        0
+      ],
+      "x_label": "Autonomous PDE Evolution Step (200 Windows)",
+      "y_label": "Per-Era Physical Regime Retention (%)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        -2,
+        114,
+        20
+      ],
+      "vlines": [
+        66.5,
+        133.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        158,
+        42
+      ],
+      "legend_fsize": 12,
+      "right_y": null
+    },
+    {
+      "name": "v05_Fig3_PDEMorpho",
+      "filename": "Origin_v05_Fig3_PDE_Morphogenesis_DualY",
+      "book": "PDE200",
+      "x_col": 1,
+      "y_cols": [
+        12
+      ],
+      "colors": [
+        2
+      ],
+      "widths": [
+        1800
+      ],
+      "dashes": [
+        0
+      ],
+      "x_label": "Autonomous PDE Evolution Step (200 Windows)",
+      "y_label": "Global PDE Novelty Surprise (sigma)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        -0.5,
+        8.0,
+        2
+      ],
+      "vlines": [],
+      "hlines": [
+        1.15
+      ],
+      "legend_pos": [
+        44,
+        7.0
+      ],
+      "legend_fsize": 13,
+      "right_y": {
+        "y_col": 15,
+        "y_range": [
+          0,
+          4.2,
+          1
+        ],
+        "color": 10,
+        "width": 2000,
+        "legend_pos": [
+          155,
+          3.8
+        ]
+      }
+    },
+    {
+      "name": "v05_Fig4_Efficiency",
+      "filename": "Origin_v05_Fig4_Lite_Params_And_Synapses",
+      "book": "PDE200",
+      "x_col": 1,
+      "y_cols": [
+        16
+      ],
+      "colors": [
+        4
+      ],
+      "widths": [
+        2000
+      ],
+      "dashes": [
+        0
+      ],
+      "x_label": "Autonomous PDE Evolution Step (200 Windows)",
+      "y_label": "Growing Model Size (K Parameters)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        0,
+        260,
+        50
+      ],
+      "vlines": [
+        66.5,
+        133.5
+      ],
+      "hlines": [
+        230.7
+      ],
+      "legend_pos": [
+        38,
+        215
+      ],
+      "legend_fsize": 12,
+      "right_y": {
+        "y_col": 18,
+        "y_range": [
+          84,
+          104,
+          4
+        ],
+        "color": 8,
+        "width": 1800,
+        "legend_pos": [
+          166,
+          101
+        ]
+      }
+    }
+  ]
+}
