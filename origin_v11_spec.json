@@ -1,0 +1,147 @@
+{
+  "output_dir": ".",
+  "opju_name": "Mycelia_v11_SCI_5Seed_Baselines.opju",
+  "books": [
+    {
+      "name": "COMSOL5S",
+      "csv": "v11_comsol_5seed_curves.csv",
+      "col_names": {
+        "1": "COMSOL Evolution Step",
+        "2": "Mycelia-Lite (202K, 5-Seed Mean)",
+        "4": "EWC-Transformer (231K, Oracle Boundary)",
+        "6": "LwF-Transformer (231K, Oracle Boundary)",
+        "8": "Fixed Transformer (231K)",
+        "10": "Fixed JEPA (620K)",
+        "12": "Mycelia-Lite (90% Faulty Probes)"
+      }
+    },
+    {
+      "name": "SKAB5S",
+      "csv": "v11_skab_5seed_curves.csv",
+      "col_names": {
+        "1": "SKAB Water-Loop Step",
+        "2": "Mycelia-Lite (135K, 5-Seed Mean)",
+        "4": "EWC-Transformer (231K, Oracle Boundary)",
+        "6": "LwF-Transformer (231K, Oracle Boundary)",
+        "8": "Fixed Transformer (231K)",
+        "10": "Fixed JEPA (620K)",
+        "12": "Mycelia-Lite (85% Broken Sensors)"
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "name": "v11_Fig1_COMSOL5S",
+      "filename": "Origin_v11_Fig1_COMSOL_5Seed_vs_EWC_LwF",
+      "book": "COMSOL5S",
+      "x_col": 1,
+      "y_cols": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "colors": [
+        10,
+        2,
+        15,
+        1,
+        4
+      ],
+      "widths": [
+        2000,
+        1600,
+        1600,
+        1300,
+        1300
+      ],
+      "dashes": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "x_label": "Autonomous Step on COMSOL 5.4 FEM (5-Seed Mean)",
+      "y_label": "Held-Out Multi-Era Accuracy (%)",
+      "x_range": [
+        0,
+        205,
+        25
+      ],
+      "y_range": [
+        0,
+        114,
+        20
+      ],
+      "vlines": [
+        66.5,
+        133.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        62,
+        22
+      ],
+      "legend_fsize": 10,
+      "right_y": null
+    },
+    {
+      "name": "v11_Fig2_SKAB5S",
+      "filename": "Origin_v11_Fig2_SKAB_5Seed_vs_EWC_LwF",
+      "book": "SKAB5S",
+      "x_col": 1,
+      "y_cols": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "colors": [
+        10,
+        2,
+        15,
+        1,
+        4
+      ],
+      "widths": [
+        2000,
+        1600,
+        1600,
+        1300,
+        1300
+      ],
+      "dashes": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "x_label": "Autonomous Step on Real waico/SKAB (5-Seed Mean)",
+      "y_label": "Held-Out Real Sensor File Accuracy (%)",
+      "x_range": [
+        0,
+        145,
+        20
+      ],
+      "y_range": [
+        0,
+        114,
+        20
+      ],
+      "vlines": [
+        70.5
+      ],
+      "hlines": [],
+      "legend_pos": [
+        40,
+        20
+      ],
+      "legend_fsize": 10,
+      "right_y": null
+    }
+  ]
+}

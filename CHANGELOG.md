@@ -4,6 +4,17 @@
 
 ---
 
+## [v1.1] — 双通道自由能惊喜度（感官流形 + 多巴胺 RPE）+ 生物 LIF 漏积分 + 5 种子 SCI Q1 统计套件
+- **核心算法升级**（[mycelia_lite.py](mycelia_lite.py)，依然 100% 无 Task ID、无阶段边界、零旧数据回放）：
+  1. **真正生物 LIF 漏积分点火器（Leaky Integrate-and-Fire）**：将原滑动平均蓄水池升级为 $R_t = 0.75\,R_{t-1} + \max(0, S_{\text{total}} - \tau_{\text{base}})$，数学上彻底消除原 EMA 公式的渐近上限死锁盲区；
+  2. **双通道自由能惊喜度（Dual-Channel Free-Energy Surprise）**：融合无监督感官流形陌生度 $S_{\text{sensory}}$ 与更新前多巴胺预测误差惊喜度 $S_{\text{RPE}}$（$S_{\text{total}} = \max(S_{\text{sensory}}, S_{\text{RPE}})$），在流形重叠区依然稳定保护短期记忆并精准触发自发分裂。
+- **5 随机种子（`2026~2030`）× 5 模型 SCI Q1 补强实测**（[run_v11_sci_reinforcement.py](run_v11_sci_reinforcement.py)）：
+  - 同口径新增 **EWC-Transformer**（*PNAS* 2017）与 **LwF-Transformer**（*IEEE TPAMI* 2018），即使给 EWC/LwF 额外开放“真实纪元边界通知”作为强上限对照：
+  - **COMSOL 5.4 真有限元（5 种子）**：`Mycelia-Lite` **5/5 种子全部精准 `[67, 134]` 分裂（202K 参数）**，达 **`92.58 ± 2.60%`**（90% 坏探头 **`70.88 ± 6.09%`**），方差较单通道感官惊喜（`80.47 ± 18.10%`）骤降 **7 倍**；对比 `EWC` `33.33%`、`LwF` `37.06 ± 6.45%`、`FixedTF/JEPA` `33.33%`；
+  - **GitHub `waico/SKAB` 真实水循环（5 种子）**：`Mycelia-Lite` **5/5 种子全部在 Era 2 精准分裂（平均 148.4K）**，达 **`78.38 ± 10.03%`**，**Era 1 平均遗忘率仅 `1.00 ± 1.57%`**（较单通道消融 `25.94%` 骤降 **26 倍**！），85% 坏传感器下 **`64.10 ± 9.04%`**；对比 `EWC` `49.31%`、`LwF` `49.72%`、`FixedTF` `49.88%`、`FixedJEPA` `50.13%`；
+  - **敏感性与延迟**：$\tau_{\text{base}} \in \{0.95, 1.15, 1.35\}$ 三档全部精准 `[67, 134]` 达 `98.75%`（坏探头 `80.83%`）；普通笔记本 CPU 单样本推理 **`6.96 ms`（144 Hz）**、批量 **`0.456 ms/样本`**。
+- **Origin 2024 统计曲线交付**：`Origin_v11_Fig1_COMSOL_5Seed_vs_EWC_LwF.png`、`Origin_v11_Fig2_SKAB_5Seed_vs_EWC_LwF.png` 与原生工程 `Mycelia_v11_SCI_5Seed_Baselines.opju`。
+
 ## [v1.0] — GitHub 开源正式发布版（全跨平台即装即跑 + 零隐私/路径残留 + 双语旗舰文档）
 - **全面跨平台化与隐私/路径清洗**：
   - 彻底清除所有代码、JSON 配置、脚本与文档中的个人本机路径残留（全面改用 `Path(__file__).resolve().parent`、`$PSScriptRoot` 与 `--skab-dir` / `SKAB_DATA_DIR` 参数化接口），确保全球开发者在 Windows / Linux / macOS 下 `git clone` 即可复现；

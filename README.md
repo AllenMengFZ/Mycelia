@@ -92,6 +92,9 @@ This runs `Mycelia-Lite` vs `FixedTransformer` on the bundled genuine COMSOL 5.4
 
 ### 3. Reproduce Full Benchmarks
 ```bash
+# v1.1 SCI Q1 Statistical Suite: 5-seed mean±std vs EWC/LwF/FixedTF/FixedJEPA + sensitivity + CPU/GPU latency
+python run_v11_sci_reinforcement.py --skab-dir external_data/SKAB/data
+
 # v0.6 Track A: Full 200-step COMSOL 5.4 FEM benchmark (out-of-the-box)
 python run_v06_comsol_skab_experiment.py --skip-skab
 

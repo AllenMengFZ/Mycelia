@@ -1,0 +1,359 @@
+{
+  "version": "v1.1",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "runtime_sec": 996.4,
+  "comsol_5seed": {
+    "mycelia_avg": {
+      "mean": 92.58,
+      "std": 2.6
+    },
+    "mycelia_e1": {
+      "mean": 98.83,
+      "std": 1.16
+    },
+    "mycelia_e2": {
+      "mean": 92.42,
+      "std": 5.95
+    },
+    "mycelia_e3": {
+      "mean": 86.5,
+      "std": 8.22
+    },
+    "mycelia_flt": {
+      "mean": 70.88,
+      "std": 6.09
+    },
+    "ewc_avg": {
+      "mean": 33.33,
+      "std": 0.0
+    },
+    "ewc_e1": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "ewc_e2": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "ewc_e3": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "ewc_flt": {
+      "mean": 24.04,
+      "std": 4.95
+    },
+    "lwf_avg": {
+      "mean": 37.06,
+      "std": 6.45
+    },
+    "lwf_e1": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "lwf_e2": {
+      "mean": 11.17,
+      "std": 19.36
+    },
+    "lwf_e3": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "lwf_flt": {
+      "mean": 28.04,
+      "std": 6.24
+    },
+    "tf_avg": {
+      "mean": 33.33,
+      "std": 0.0
+    },
+    "tf_flt": {
+      "mean": 21.5,
+      "std": 3.61
+    },
+    "jepa_avg": {
+      "mean": 33.33,
+      "std": 0.0
+    },
+    "jepa_flt": {
+      "mean": 20.54,
+      "std": 2.51
+    },
+    "params": {
+      "mean": 202131.0,
+      "std": 0.0
+    },
+    "num_cols": {
+      "mean": 3.0,
+      "std": 0.0
+    },
+    "mitosis_counts": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "mitosis_steps_all": [
+      [
+        67,
+        134
+      ],
+      [
+        67,
+        134
+      ],
+      [
+        67,
+        134
+      ],
+      [
+        67,
+        134
+      ],
+      [
+        67,
+        134
+      ]
+    ]
+  },
+  "skab_5seed": {
+    "mycelia_avg": {
+      "mean": 78.38,
+      "std": 10.03
+    },
+    "mycelia_e1": {
+      "mean": 75.56,
+      "std": 13.19
+    },
+    "mycelia_e2": {
+      "mean": 81.19,
+      "std": 14.62
+    },
+    "mycelia_flt": {
+      "mean": 64.1,
+      "std": 9.04
+    },
+    "e1_forgetting": {
+      "mean": 1.0,
+      "std": 1.57
+    },
+    "ewc_avg": {
+      "mean": 49.31,
+      "std": 1.22
+    },
+    "ewc_e1": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "ewc_e2": {
+      "mean": 98.63,
+      "std": 2.45
+    },
+    "ewc_flt": {
+      "mean": 43.05,
+      "std": 5.93
+    },
+    "lwf_avg": {
+      "mean": 49.72,
+      "std": 0.56
+    },
+    "lwf_e1": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "lwf_e2": {
+      "mean": 99.44,
+      "std": 1.12
+    },
+    "lwf_flt": {
+      "mean": 45.8,
+      "std": 2.88
+    },
+    "tf_avg": {
+      "mean": 49.88,
+      "std": 0.25
+    },
+    "tf_flt": {
+      "mean": 46.35,
+      "std": 2.67
+    },
+    "jepa_avg": {
+      "mean": 50.13,
+      "std": 0.18
+    },
+    "jepa_flt": {
+      "mean": 46.1,
+      "std": 1.45
+    },
+    "params": {
+      "mean": 148415.0,
+      "std": 26810.0
+    },
+    "num_cols": {
+      "mean": 2.2,
+      "std": 0.4
+    },
+    "mitosis_counts": [
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "mitosis_steps_all": [
+      [
+        72
+      ],
+      [
+        71
+      ],
+      [
+        72
+      ],
+      [
+        72
+      ],
+      [
+        40,
+        72
+      ]
+    ]
+  },
+  "sensitivity_tau_base": {
+    "0.95": {
+      "tau_base": 0.95,
+      "mitosis_steps": [
+        67,
+        134
+      ],
+      "num_columns": 3,
+      "params": 202131,
+      "comsol_3era_avg": 98.75,
+      "era1": 100.0,
+      "era2": 98.75,
+      "era3": 97.5,
+      "fault_acc": 80.83
+    },
+    "1.15": {
+      "tau_base": 1.15,
+      "mitosis_steps": [
+        67,
+        134
+      ],
+      "num_columns": 3,
+      "params": 202131,
+      "comsol_3era_avg": 98.75,
+      "era1": 100.0,
+      "era2": 98.75,
+      "era3": 97.5,
+      "fault_acc": 80.83
+    },
+    "1.35": {
+      "tau_base": 1.35,
+      "mitosis_steps": [
+        67,
+        134
+      ],
+      "num_columns": 3,
+      "params": 202131,
+      "comsol_3era_avg": 98.75,
+      "era1": 100.0,
+      "era2": 98.75,
+      "era3": 97.5,
+      "fault_acc": 80.83
+    }
+  },
+  "latency_ms": {
+    "GPU": {
+      "B=1": {
+        "Mycelia-Lite (3 cols, 202K)": {
+          "median_batch_ms": 18.517,
+          "p95_batch_ms": 20.794,
+          "per_sample_ms": 18.5167,
+          "params": 202131
+        },
+        "FixedTransformer (231K)": {
+          "median_batch_ms": 0.842,
+          "p95_batch_ms": 1.531,
+          "per_sample_ms": 0.8415,
+          "params": 230694
+        },
+        "FixedJEPA (620K)": {
+          "median_batch_ms": 0.862,
+          "p95_batch_ms": 1.357,
+          "per_sample_ms": 0.8622,
+          "params": 619782
+        }
+      },
+      "B=32": {
+        "Mycelia-Lite (3 cols, 202K)": {
+          "median_batch_ms": 20.019,
+          "p95_batch_ms": 22.035,
+          "per_sample_ms": 0.6256,
+          "params": 202131
+        },
+        "FixedTransformer (231K)": {
+          "median_batch_ms": 0.97,
+          "p95_batch_ms": 1.785,
+          "per_sample_ms": 0.0303,
+          "params": 230694
+        },
+        "FixedJEPA (620K)": {
+          "median_batch_ms": 0.978,
+          "p95_batch_ms": 1.646,
+          "per_sample_ms": 0.0306,
+          "params": 619782
+        }
+      }
+    },
+    "CPU": {
+      "B=1": {
+        "Mycelia-Lite (3 cols, 202K)": {
+          "median_batch_ms": 6.959,
+          "p95_batch_ms": 11.869,
+          "per_sample_ms": 6.9593,
+          "params": 202131
+        },
+        "FixedTransformer (231K)": {
+          "median_batch_ms": 0.632,
+          "p95_batch_ms": 1.153,
+          "per_sample_ms": 0.6316,
+          "params": 230694
+        },
+        "FixedJEPA (620K)": {
+          "median_batch_ms": 0.628,
+          "p95_batch_ms": 1.101,
+          "per_sample_ms": 0.6277,
+          "params": 619782
+        }
+      },
+      "B=32": {
+        "Mycelia-Lite (3 cols, 202K)": {
+          "median_batch_ms": 14.6,
+          "p95_batch_ms": 16.693,
+          "per_sample_ms": 0.4562,
+          "params": 202131
+        },
+        "FixedTransformer (231K)": {
+          "median_batch_ms": 2.616,
+          "p95_batch_ms": 3.473,
+          "per_sample_ms": 0.0818,
+          "params": 230694
+        },
+        "FixedJEPA (620K)": {
+          "median_batch_ms": 2.693,
+          "p95_batch_ms": 3.592,
+          "per_sample_ms": 0.0842,
+          "params": 619782
+        }
+      }
+    }
+  }
+}

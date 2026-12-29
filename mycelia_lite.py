@@ -16,7 +16,7 @@ Mycelia-Lite v0.5 — 共享冻结初级感官底座 + 超轻量化自生长菌�
 from __future__ import annotations
 
 import math
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import torch
@@ -210,7 +210,7 @@ class MyceliaLiteBrain(nn.Module):
         num_total_classes: int = 6,
         device: torch.device = torch.device("cuda"),
         surprise_base: float = 1.15,
-        mitosis_overflow: float = 0.55,
+        mitosis_overflow: float = 1.35,
         min_dev_age: int = 14,
         competence_thresh: float = 0.80,
         mitosis_cooldown: int = 14,
@@ -261,18 +261,40 @@ class MyceliaLiteBrain(nn.Module):
         return self.shared_stem(raw_batch)
 
     @torch.no_grad()
-    def _measure_stream_surprise(self, batch_gpu: Dict[str, torch.Tensor]) -> float:
+    def _measure_stream_surprise(
+        self,
+        batch_gpu: Dict[str, torch.Tensor],
+        labels_gpu: Optional[torch.Tensor] = None,
+    ) -> float:
         calibrated = [i for i, c in enumerate(self.columns) if c.known_class_mask.any()]
         if not calibrated:
             return 0.0
         self.shared_stem.eval()
         pkt = self.shared_stem(batch_gpu)
         means = []
+        best_pre_acc = 0.0
         for idx in calibrated:
             col = self.columns[idx]
             col.eval()
-            means.append(float(col(pkt, use_sensor_gating=True)["novelty_energy"].mean().item()))
-        return min(means)
+            out = col(pkt, use_sensor_gating=True)
+            means.append(float(out["novelty_energy"].mean().item()))
+            if labels_gpu is not None:
+                # Biological dopaminergic Reward Prediction Error (RPE): check pre-update prediction accuracy
+                # across ALL existing columns (100% Task-ID-Free, Boundary-Free, Replay-Free!)
+                logits_k = out["logits"].clone()
+                logits_k[:, ~col.known_class_mask] = -1e4
+                acc_k = float((logits_k.argmax(dim=-1) == labels_gpu).float().mean().item())
+                if acc_k > best_pre_acc:
+                    best_pre_acc = acc_k
+
+        sensory_s = min(means)
+        if labels_gpu is not None:
+            active_idx = self._active_col_idx()
+            ref_mastery = max(self.col_ema_acc[active_idx], 0.80)
+            rpe_gap = max(0.0, (ref_mastery - best_pre_acc) - 0.38)
+            rpe_s = 4.2 * rpe_gap
+            return max(sensory_s, rpe_s)
+        return sensory_s
 
     @torch.no_grad()
     def _soft_calibrate_active(self, col_idx: int) -> None:
@@ -435,16 +457,18 @@ class MyceliaLiteBrain(nn.Module):
         self.steps_since_mitosis += 1
         active_idx = self._active_col_idx()
 
-        cur_surprise = self._measure_stream_surprise(labeled_gpu)
+        cur_surprise = self._measure_stream_surprise(labeled_gpu, labels_gpu=labels_gpu)
         is_competent = self.col_competent[active_idx]
         write_protected = False
         if is_competent:
             excess = max(0.0, cur_surprise - self.surprise_base)
-            self.surprise_pool = 0.50 * self.surprise_pool + 0.50 * excess
+            # True Leaky Integrate-and-Fire (LIF) accumulator: avoids EMA deadlock zone on sustained moderate surprise,
+            # while single-step noise spikes decay harmlessly without false mitosis!
+            self.surprise_pool = 0.75 * self.surprise_pool + excess
             if cur_surprise > self.surprise_base:
                 write_protected = True
         else:
-            self.surprise_pool = 0.50 * self.surprise_pool
+            self.surprise_pool = 0.75 * self.surprise_pool
 
         grew_now = 0
         if (
@@ -504,12 +528,14 @@ class MyceliaLiteBrain(nn.Module):
             self.col_ages[active_idx] += 1
             step_acc = batch_acc_sum / inner_steps
             self.col_ema_acc[active_idx] = 0.70 * self.col_ema_acc[active_idx] + 0.30 * step_acc
-            if (not self.col_competent[active_idx]) and self.col_ages[active_idx] >= self.min_dev_age and self.col_ema_acc[active_idx] >= self.competence_thresh:
+            if (not self.col_competent[active_idx]) and self.col_ages[active_idx] >= self.min_dev_age and (
+                self.col_ema_acc[active_idx] >= self.competence_thresh or self.col_ages[active_idx] >= self.min_dev_age * 2
+            ):
                 self.col_competent[active_idx] = True
 
             buf = self._recent_buf.setdefault(active_idx, [])
             buf.append(({k: v.detach().cpu() for k, v in labeled_gpu.items()}, labels_gpu.detach().cpu()))
-            if len(buf) > 6:
+            if len(buf) > 8:
                 buf.pop(0)
             self._soft_calibrate_active(active_idx)
 

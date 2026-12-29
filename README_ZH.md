@@ -88,6 +88,9 @@ python quick_demo.py
 
 ### 复现全量科研实验
 ```bash
+# v1.1 SCI Q1 统计补强套件：5 随机种子 × 5 模型（含 EWC/LwF）+ 阈值敏感性 + CPU/GPU 边缘测速
+python run_v11_sci_reinforcement.py --skab-dir external_data/SKAB/data
+
 # v0.6 Track A：200 步 COMSOL 5.4 真有限元全量复现（开箱即跑）
 python run_v06_comsol_skab_experiment.py --skip-skab
 
