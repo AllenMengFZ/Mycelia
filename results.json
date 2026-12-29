@@ -1,0 +1,762 @@
+{
+  "meta": {
+    "project": "Mycelia (智丝) 通识自生长千脑框架",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "torch_version": "2.11.0+cu128",
+    "cuda_version": "12.8",
+    "total_runtime_sec": 313.67,
+    "replay_free": true,
+    "task_id_free": true
+  },
+  "visual_world": {
+    "world_name": "世界1-视觉空间探索",
+    "params": {
+      "fixed_transformer": 278984,
+      "fixed_jepa": 716168,
+      "mycelia_grown": 949764
+    },
+    "metrics": {
+      "fixed_transformer": {
+        "s1_after_s1": {
+          "mean": 98.5,
+          "std": 0.41,
+          "runs": [
+            99.0,
+            98.5,
+            98.0
+          ]
+        },
+        "s1_after_s2": {
+          "mean": 0.0,
+          "std": 0.0,
+          "runs": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "s2_after_s2": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "all_clean": {
+          "mean": 50.0,
+          "std": 0.0,
+          "runs": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        "all_fault": {
+          "mean": 29.92,
+          "std": 2.42,
+          "runs": [
+            31.75,
+            26.5,
+            31.5
+          ]
+        }
+      },
+      "fixed_jepa": {
+        "s1_after_s1": {
+          "mean": 97.67,
+          "std": 2.25,
+          "runs": [
+            99.5,
+            94.5,
+            99.0
+          ]
+        },
+        "s1_after_s2": {
+          "mean": 0.0,
+          "std": 0.0,
+          "runs": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "s2_after_s2": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "all_clean": {
+          "mean": 50.0,
+          "std": 0.0,
+          "runs": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        "all_fault": {
+          "mean": 26.67,
+          "std": 1.25,
+          "runs": [
+            27.0,
+            28.0,
+            25.0
+          ]
+        }
+      },
+      "mycelia": {
+        "s1_after_s1": {
+          "mean": 93.17,
+          "std": 3.32,
+          "runs": [
+            96.0,
+            88.5,
+            95.0
+          ]
+        },
+        "s1_after_s2": {
+          "mean": 74.67,
+          "std": 5.33,
+          "runs": [
+            81.5,
+            68.5,
+            74.0
+          ]
+        },
+        "s2_after_s2": {
+          "mean": 66.33,
+          "std": 3.3,
+          "runs": [
+            62.0,
+            70.0,
+            67.0
+          ]
+        },
+        "all_clean": {
+          "mean": 72.25,
+          "std": 1.34,
+          "runs": [
+            72.5,
+            70.5,
+            73.75
+          ]
+        },
+        "all_fault": {
+          "mean": 31.33,
+          "std": 6.46,
+          "runs": [
+            40.0,
+            29.5,
+            24.5
+          ]
+        }
+      }
+    },
+    "morphogenesis": {
+      "stage1": {
+        "pre_surprise": 0.0,
+        "post_surprise": -0.089,
+        "triggered_growth": false,
+        "num_columns": 2,
+        "emb_std": 0.8821,
+        "pred_loss": 0.3983,
+        "edge_density": 1.0,
+        "liquid_alive": 0.72
+      },
+      "stage2": {
+        "pre_surprise": 1.714,
+        "post_surprise": -0.004,
+        "triggered_growth": true,
+        "num_columns": 4,
+        "emb_std": 0.9877,
+        "pred_loss": 0.4483,
+        "edge_density": 0.333,
+        "liquid_alive": 0.72
+      },
+      "evolution_log": [
+        {
+          "step": 1,
+          "event": "stage_arrival_probe",
+          "global_surprise": 0.0,
+          "num_columns": 2,
+          "edge_density": 1.0
+        },
+        {
+          "step": 2,
+          "event": "stage_converged_and_pruned",
+          "global_surprise": -0.089,
+          "num_columns": 2,
+          "edge_density": 1.0,
+          "liquid_alive": 0.72
+        },
+        {
+          "step": 3,
+          "event": "stage_arrival_probe",
+          "global_surprise": 1.714,
+          "num_columns": 2,
+          "edge_density": 1.0
+        },
+        {
+          "step": 4,
+          "event": "stage_converged_and_pruned",
+          "global_surprise": -0.004,
+          "num_columns": 4,
+          "edge_density": 0.333,
+          "liquid_alive": 0.72
+        }
+      ],
+      "topology_snapshots": [
+        {
+          "tag": "初始极简骨架(2柱)",
+          "step": 0,
+          "num_columns": 2,
+          "born_stages": [
+            1,
+            1
+          ],
+          "mature_flags": [
+            false,
+            false
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.5
+            ],
+            [
+              0.5,
+              1.0
+            ]
+          ],
+          "edge_density": 1.0,
+          "active_edges": 2,
+          "max_edges": 2,
+          "liquid_synapse_alive_ratio": 1.0
+        },
+        {
+          "tag": "阶段1赫布修剪稳定(2柱)",
+          "step": 2,
+          "num_columns": 2,
+          "born_stages": [
+            1,
+            1
+          ],
+          "mature_flags": [
+            true,
+            true
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.4490000009536743
+            ],
+            [
+              0.4490000009536743,
+              1.0
+            ]
+          ],
+          "edge_density": 1.0,
+          "active_edges": 2,
+          "max_edges": 2,
+          "liquid_synapse_alive_ratio": 0.72
+        },
+        {
+          "tag": "阶段2自动生长后(2→4柱)",
+          "step": 3,
+          "num_columns": 4,
+          "born_stages": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "mature_flags": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.4490000009536743,
+              0.2800000011920929,
+              0.2800000011920929
+            ],
+            [
+              0.4490000009536743,
+              1.0,
+              0.2800000011920929,
+              0.2800000011920929
+            ],
+            [
+              0.2800000011920929,
+              0.2800000011920929,
+              1.0,
+              0.550000011920929
+            ],
+            [
+              0.2800000011920929,
+              0.2800000011920929,
+              0.550000011920929,
+              1.0
+            ]
+          ],
+          "edge_density": 1.0,
+          "active_edges": 12,
+          "max_edges": 12,
+          "liquid_synapse_alive_ratio": 0.86
+        },
+        {
+          "tag": "阶段2赫布修剪稳定(4柱)",
+          "step": 4,
+          "num_columns": 4,
+          "born_stages": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "mature_flags": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.4490000009536743,
+              0.0,
+              0.0
+            ],
+            [
+              0.4490000009536743,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.37599998712539673
+            ],
+            [
+              0.0,
+              0.0,
+              0.37599998712539673,
+              1.0
+            ]
+          ],
+          "edge_density": 0.333,
+          "active_edges": 4,
+          "max_edges": 12,
+          "liquid_synapse_alive_ratio": 0.72
+        }
+      ]
+    }
+  },
+  "physics_world": {
+    "world_name": "世界2-多物理场6测点监测",
+    "params": {
+      "fixed_transformer": 230694,
+      "fixed_jepa": 619782,
+      "mycelia_grown": 794244
+    },
+    "metrics": {
+      "fixed_transformer": {
+        "s1_after_s1": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "s1_after_s2": {
+          "mean": 0.0,
+          "std": 0.0,
+          "runs": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "s2_after_s2": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "all_clean": {
+          "mean": 50.0,
+          "std": 0.0,
+          "runs": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        "all_fault": {
+          "mean": 35.65,
+          "std": 1.54,
+          "runs": [
+            34.17,
+            37.78,
+            35.0
+          ]
+        }
+      },
+      "fixed_jepa": {
+        "s1_after_s1": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "s1_after_s2": {
+          "mean": 0.0,
+          "std": 0.0,
+          "runs": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "s2_after_s2": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "all_clean": {
+          "mean": 49.91,
+          "std": 0.13,
+          "runs": [
+            49.72,
+            50.0,
+            50.0
+          ]
+        },
+        "all_fault": {
+          "mean": 34.91,
+          "std": 2.11,
+          "runs": [
+            34.17,
+            37.78,
+            32.78
+          ]
+        }
+      },
+      "mycelia": {
+        "s1_after_s1": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "s1_after_s2": {
+          "mean": 100.0,
+          "std": 0.0,
+          "runs": [
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        "s2_after_s2": {
+          "mean": 95.37,
+          "std": 0.52,
+          "runs": [
+            96.11,
+            95.0,
+            95.0
+          ]
+        },
+        "all_clean": {
+          "mean": 97.41,
+          "std": 0.13,
+          "runs": [
+            97.5,
+            97.22,
+            97.5
+          ]
+        },
+        "all_fault": {
+          "mean": 85.65,
+          "std": 5.06,
+          "runs": [
+            90.28,
+            88.06,
+            78.61
+          ]
+        }
+      }
+    },
+    "morphogenesis": {
+      "stage1": {
+        "pre_surprise": 0.0,
+        "post_surprise": 0.136,
+        "triggered_growth": false,
+        "num_columns": 2,
+        "emb_std": 1.0284,
+        "pred_loss": 0.4132,
+        "edge_density": 1.0,
+        "liquid_alive": 0.72
+      },
+      "stage2": {
+        "pre_surprise": 12.674,
+        "post_surprise": 0.077,
+        "triggered_growth": true,
+        "num_columns": 4,
+        "emb_std": 1.0293,
+        "pred_loss": 0.0477,
+        "edge_density": 0.333,
+        "liquid_alive": 0.72
+      },
+      "evolution_log": [
+        {
+          "step": 1,
+          "event": "stage_arrival_probe",
+          "global_surprise": 0.0,
+          "num_columns": 2,
+          "edge_density": 1.0
+        },
+        {
+          "step": 2,
+          "event": "stage_converged_and_pruned",
+          "global_surprise": 0.136,
+          "num_columns": 2,
+          "edge_density": 1.0,
+          "liquid_alive": 0.72
+        },
+        {
+          "step": 3,
+          "event": "stage_arrival_probe",
+          "global_surprise": 12.674,
+          "num_columns": 2,
+          "edge_density": 1.0
+        },
+        {
+          "step": 4,
+          "event": "stage_converged_and_pruned",
+          "global_surprise": 0.077,
+          "num_columns": 4,
+          "edge_density": 0.333,
+          "liquid_alive": 0.72
+        }
+      ],
+      "topology_snapshots": [
+        {
+          "tag": "初始极简骨架(2柱)",
+          "step": 0,
+          "num_columns": 2,
+          "born_stages": [
+            1,
+            1
+          ],
+          "mature_flags": [
+            false,
+            false
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.5
+            ],
+            [
+              0.5,
+              1.0
+            ]
+          ],
+          "edge_density": 1.0,
+          "active_edges": 2,
+          "max_edges": 2,
+          "liquid_synapse_alive_ratio": 1.0
+        },
+        {
+          "tag": "阶段1赫布修剪稳定(2柱)",
+          "step": 2,
+          "num_columns": 2,
+          "born_stages": [
+            1,
+            1
+          ],
+          "mature_flags": [
+            true,
+            true
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.3930000066757202
+            ],
+            [
+              0.3930000066757202,
+              1.0
+            ]
+          ],
+          "edge_density": 1.0,
+          "active_edges": 2,
+          "max_edges": 2,
+          "liquid_synapse_alive_ratio": 0.72
+        },
+        {
+          "tag": "阶段2自动生长后(2→4柱)",
+          "step": 3,
+          "num_columns": 4,
+          "born_stages": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "mature_flags": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.3930000066757202,
+              0.2800000011920929,
+              0.2800000011920929
+            ],
+            [
+              0.3930000066757202,
+              1.0,
+              0.2800000011920929,
+              0.2800000011920929
+            ],
+            [
+              0.2800000011920929,
+              0.2800000011920929,
+              1.0,
+              0.550000011920929
+            ],
+            [
+              0.2800000011920929,
+              0.2800000011920929,
+              0.550000011920929,
+              1.0
+            ]
+          ],
+          "edge_density": 1.0,
+          "active_edges": 12,
+          "max_edges": 12,
+          "liquid_synapse_alive_ratio": 0.86
+        },
+        {
+          "tag": "阶段2赫布修剪稳定(4柱)",
+          "step": 4,
+          "num_columns": 4,
+          "born_stages": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "mature_flags": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "adj_matrix": [
+            [
+              1.0,
+              0.3930000066757202,
+              0.0,
+              0.0
+            ],
+            [
+              0.3930000066757202,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.4350000023841858
+            ],
+            [
+              0.0,
+              0.0,
+              0.4350000023841858,
+              1.0
+            ]
+          ],
+          "edge_density": 0.333,
+          "active_edges": 4,
+          "max_edges": 12,
+          "liquid_synapse_alive_ratio": 0.72
+        }
+      ]
+    }
+  },
+  "anomaly_cases": {
+    "visual_case": {
+      "true_class": "钩形扳手",
+      "pred_class": "钩形扳手",
+      "conf": 55.8,
+      "occ_ratios": [
+        0.896,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sensor_weights": [
+        0.036,
+        0.321,
+        0.321,
+        0.321
+      ]
+    },
+    "physics_case": {
+      "true_class": "局部单点泄漏",
+      "pred_class": "局部单点泄漏",
+      "conf": 99.4,
+      "fault_flags": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sensor_weights": [
+        0.199,
+        0.007,
+        0.199,
+        0.199,
+        0.199,
+        0.199
+      ]
+    }
+  }
+}
