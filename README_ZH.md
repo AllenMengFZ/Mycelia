@@ -1,6 +1,6 @@
 <div align="center">
 
-# Mycelia（智丝）`v2.0` — 通识自生长千脑神经形态框架
+# Mycelia（智丝）`v2.1` — 通识自生长千脑神经形态框架
 
 **融合千脑理论（Thousand Brains）、能量预测模型（EB-JEPA）与液态连续时间神经回路（CfC）的活体自演化开源 PyTorch 框架**
 
@@ -23,9 +23,17 @@
   <img src="assets/mycelia_architecture.png" alt="Mycelia 系统架构与活体形态发生原理" width="100%"/>
 </p>
 
-## `v2.0` 重大升级亮点
+## `v2.1` & `v2.0` 重大升级亮点
 
-- **正式攻克国际主流 AI 持续学习基准 —— 10 时代 Split-CIFAR-100（100 类，3 随机种子，自监督 `DINOv2-ViT-S/14`）**：
+- **全新 `v2.1` — `Mycelia-VLM` 原生多模态视觉语言大脑嫁接（`SmolVLM-500M` + 自生长热插拔 LoRA 微柱 + 原生底座兜底）**：
+  - 将 Mycelia 嫁接到单份冻结的原生开源多模态视觉语言模型 **`HuggingFaceTB/SmolVLM-500M-Instruct`**（5.07 亿参数，Apache-2.0，RTX 5060 显存峰值仅 `< 2.0 GB`），**彻底赋予 Mycelia 真实看图理解、逻辑推理与自然语言生成能力**！
+  - 连续流式学习 **3 个真图多模态世界**（海洋野生动物真图调查 → 城市车队真图调度 → 本机 COMSOL 5.4 真实有限元 2D 云图诊断），全程 **0 边界提示、0 旧图回放、0 Task ID**：
+    - 恰在 Era 2 第一步（**Step 41, `8.71σ`**）与 Era 3 第一步（**Step 81, `9.21σ`**）精准自发分裂，长出 3 根热插拔 LoRA 皮层柱（`2.08M`/柱，总计仅 `6.24M`，占底座 `1.23%`）；
+    - 三时代路由准确率 **`100.0%`**、协议格式 **`100.0%`**、视觉+代码精确命中均值 **`74.3%`**（Era 1 `62.0%` / Era 2 `90.0%` / Era 3 `70.8%`），**直接翻倍碾压普通连续 LoRA（`37.3%`，后者 Era 1 遗忘至 `2.0%`、Era 2 遗忘至 `14.0%`）**；
+    - **日常通用视觉问答 `100.0%` 回退原生冻结底座**：普通 LoRA 微调完连城堡照片都串台胡说成 `"Crack-Leak - Adsorbent-Bag - Wall-Pipe"`，而 `Mycelia-VLM` 100% 精准识别并切换回冻结原版底座，自然流畅零污染！
+    - 附带交互聊天脚本 **[chat_mycelia_vlm.py](chat_mycelia_vlm.py)**，可传任意本地图片与它现场对话并实时查看皮层柱路由结果！
+
+- **`v2.0` — 正式攻克国际主流 AI 持续学习基准 —— 10 时代 Split-CIFAR-100（100 类，3 随机种子，自监督 `DINOv2-ViT-S/14`）**：
   - **27/27 全盲精准自发分裂**：3 个随机种子 × 9 次时代切换全部自主精准触发 `1 → 10` 微柱生长（0 边界提示、0 Task ID、0 旧图回放），10 根完整微柱总可训练参数仅 **1.43M**（比 ViT-S 轻 15 倍、比 ViT-B 轻 60 倍）。
   - **纯净 100 类达 `83.43 ± 0.11%`**：较 `v1.1` 直接移植版（`55.98%`）暴涨 **`+27.45%`**，大幅碾压享有“上帝边界提示”的 `LwF (14.34%)`、`EWC (10.06%)` 与 `Naive (9.86%)`，稳压 `NCM-CLS (81.25%)` **`+2.18%`**，逼平静态白化表 `Whitened-NCM-CLS (83.66%)`（且第 1 时代 `85.5%` vs 第 10 时代 `86.2%`，**跨 10 时代几乎零灾难性遗忘**）。
   - **真 RGB 像素重度遮挡（44.4% 图像面积毁损）反超非持续学习 Joint 上界**：`Mycelia v2.0` 达 **`57.18 ± 0.23%`**，**反超 100 类全量混训的 `Joint Upper-Bound MLP (54.66%)` 高达 `+2.52%`**；无监督 JEPA 跨块雷达在从未被告知遮挡位置的前提下，将遮挡图像块权重自动压低 **`9.10×`（33% 遮挡）/ `4.31×`（44% 遮挡）**！
@@ -52,6 +60,14 @@
 ## 二、核心实测战绩（主流 AI 视觉基准 + 真实多物理场）
 
 > 下列全部 Mycelia 结果均在 **100% 零旧数据回放**、**100% 无 Task ID**、**零人工时代边界信号** 下实测获得。
+
+### 赛道 0（`v2.1`）：原生多模态视觉语言持续学习（`SmolVLM-500M`，真实照片 + COMSOL 5.4 云图）
+
+| 对比模型 | 时代边界提示 | LoRA 参数量 | 自发分裂 | 时代 1 (海洋生物) | 时代 2 (城市车队) | 时代 3 (COMSOL 云图) | 三时代精确均值 | 未见日常通用视觉问答 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`Mycelia-VLM`（3 柱自生长 LoRA）** | **0（全盲）** | **6.24M** *(1.23%)* | **Step 41 (`8.71σ`)<br>Step 81 (`9.21σ`)** | **`62.0%`** *(路由 100%)* | **`90.0%`** *(路由 100%)* | **`70.8%`** *(路由 100%)* | **`74.3%`** *(格式 100%)* | **`100%` 回退原生冻结底座**（自然流畅零污染） |
+| `普通连续 LoRA 微调`（单 LoRA） | 无 | 2.08M | 固定 | **2.0%** *(忘光!)* | **14.0%** *(严重遗忘!)* | 95.8% | 37.3% | 看城堡照竟串台胡说 FEM 裂隙术语！ |
+| `原版冻结 SmolVLM-500M` | 无需 | 0 | 冻结 | 0.0% | 0.0% | 0.0% | 0.0% | 100% 流畅（零专有领域能力） |
 
 ### 赛道 1：主流 AI 持续学习基准 —— 10 时代 Split-CIFAR-100（`v2.0`，3 种子均值 ± 标准差，`DINOv2-ViT-S/14`）
 
@@ -87,12 +103,12 @@
 
 ## 三、核心科研可视化成果（Origin 2024 白底 300+ DPI 出版级实拍）
 
-### 1. `v2.0` 主流 AI 视觉持续学习：10 时代 Split-CIFAR-100 与真像素遮挡
-| 10 时代 Split-CIFAR-100（3 种子均值） | 1→10 柱精准阶梯自发分裂与 9 道惊奇红脉冲 |
+### 1. `v2.1` 多模态视觉语言自生长 & `v2.0` 10 时代 Split-CIFAR-100
+| `Mycelia-VLM` 在 `SmolVLM-500M` 上 1→3 柱精准分裂（`v2.1`） | 10 时代 Split-CIFAR-100（3 种子均值，`v2.0`） |
 | :---: | :---: |
-| <img src="Origin_v20_Fig1_SplitCIFAR100_10Era_Curves.png" width="100%"/> | <img src="Origin_v20_Fig2_CIFAR100_Morphogenesis_DualY.png" width="100%"/> |
-| **真 RGB 像素遮挡压测（44% 处反超非持续学习 Joint MLP！）** | **COMSOL 5.4 真有限元 5 种子对比 EWC / LwF（`v1.1`）** |
-| <img src="Origin_v20_Fig3_CIFAR100_Pixel_Occlusion.png" width="100%"/> | <img src="Origin_v11_Fig1_COMSOL_5Seed_vs_EWC_LwF.png" width="100%"/> |
+| <img src="Origin_v21_Fig1_VLM_Morphogenesis_DualY.png" width="100%"/> | <img src="Origin_v20_Fig1_SplitCIFAR100_10Era_Curves.png" width="100%"/> |
+| **1→10 柱精准阶梯自发分裂与 9 道惊奇红脉冲（`v2.0`）** | **真 RGB 像素遮挡压测（44% 处反超非持续学习 Joint MLP！）** |
+| <img src="Origin_v20_Fig2_CIFAR100_Morphogenesis_DualY.png" width="100%"/> | <img src="Origin_v20_Fig3_CIFAR100_Pixel_Occlusion.png" width="100%"/> |
 
 ### 2. COMSOL 5.4 真实有限元 6 工况云图与真实水循环台架
 <p align="center">
@@ -112,6 +128,11 @@ python -m unittest discover -s tests -v   # 运行全部 7 项核心自动化单
 
 # 30 秒体验内置 COMSOL 5.4 真有限元自生长 Demo
 python quick_demo.py
+
+# 复现 v2.1 多模态视觉语言大脑（SmolVLM-500M 3 时代持续学习）并启动现场看图聊天
+pip install -e ".[vlm]"
+python run_v21_vlm_multimodal.py --steps-per-era 40 --batch-size 4
+python chat_mycelia_vlm.py
 
 # 复现 v2.0 3 种子 10 时代 Split-CIFAR-100 + 真像素遮挡全套基准
 python run_v20_cifar100_benchmark.py --backbone dinov2_vits14 --seeds 2026 2027 2028

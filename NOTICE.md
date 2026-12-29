@@ -31,7 +31,11 @@
   - 稀疏突触邻接矩阵 `Wiring` 与 `sparsity_mask` 思想（`ncps/wirings/wirings.py`）。
 - **Modifications**: 封装为支持批量多传感器轨迹并行推进及动态稀疏修剪的轻量皮层柱动力学单元 `CfCLiquidOrgan`（见 `organs.py`）。
 
-## 4. External Open-Source Evaluation Benchmarks & Optional Vision Stems (外部开源评测基准与可选视觉底座声明)
+## 4. External Open-Source Evaluation Benchmarks & Optional Foundation Backbones (外部开源评测基准与可选基础底座声明)
+- **HuggingFaceTB — `SmolVLM-500M-Instruct` (Open Multimodal Vision-Language Foundation Backbone)**
+  - **Repository**: https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct
+  - **License**: Apache License, Version 2.0
+  - **Usage**: 在 `mycelia/vlm_brain.py` 与 `run_v21_vlm_multimodal.py` 中作为可选冻结多模态视觉语言底座按需下载至 `.gitignore` 忽略目录 `external_data/models/`，本仓库不分发模型权重文件。
 - **Meta FAIR — `DINOv2` (Self-Supervised Vision Foundation Backbone)**
   - **Repository**: https://github.com/facebookresearch/dinov2
   - **License**: Apache License, Version 2.0

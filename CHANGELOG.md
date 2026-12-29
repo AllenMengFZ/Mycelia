@@ -4,6 +4,18 @@
 
 ---
 
+## [v2.1] — `Mycelia-VLM` 原生多模态视觉语言大脑嫁接（`SmolVLM-500M` + 自生长热插拔 LoRA 微柱 + 原生底座兜底）
+- **通用多模态自生长大脑引擎**（[mycelia/vlm_brain.py](mycelia/vlm_brain.py) + 现场交互聊天工具 [chat_mycelia_vlm.py](chat_mycelia_vlm.py)）：
+  - 将 Mycelia 生物形态发生律直接嫁接到单份冻结的原生开源多模态模型 **`HuggingFaceTB/SmolVLM-500M-Instruct`**（5.07 亿参数，Apache-2.0，RTX 5060 加载仅占 `988 MB` 显存，峰值 `< 2.0 GB`）；
+  - 每根皮层微柱为一个热插拔 PEFT LoRA 适配器（仅 `2.08M` 参数，占底座 `0.41%`），借助 `disable_adapter()` 提取零漂移冻结多模态隐状态，融合**在线无回放白化流形距离 + 生成 Token NLL 预测误差（RPE）**触发 LIF 写保护与零边界自发分裂；
+  - 独创 **原生冻结皮层兜底（Base-Cortex Fallback）**：当用户提出日常通用视觉问答时，自动关闭全部专有 LoRA 旁路（`disable_adapter()` 与原生底座误差 `0.000000`），彻底保护通用多模态智商零污染。
+- **3 时代真图多模态持续学习 + 日常通用 VQA 实测**（[run_v21_vlm_multimodal.py](run_v21_vlm_multimodal.py)）：
+  - 连续输入 **Era 1（海洋野生动物真图调查）→ Era 2（城市车队真图调度）→ Era 3（本机 COMSOL 5.4 真有限元 2D 云图诊断）** + **Domain 4（从未训练的日常通用图片自由问答）**，全程 0 边界信号、0 旧图回放、0 Task ID：
+  - **自主精准分裂**：恰在 Era 2 第一步（**Step 41, `8.71σ`**）与 Era 3 第一步（**Step 81, `9.21σ`**）零误差自发长出 `col_0 → col_1 → col_2`（3 柱 LoRA 总计 `6.24M` 参数）；
+  - **全面碾压普通连续 LoRA**：`Mycelia-VLM` 三时代跨世界路由准确率 **`100.0%`**、协议格式准确率 **`100.0%`**、真图视觉+代码精确命中均值 **`74.3%`**（Era 1 `62.0%` / Era 2 `90.0%` / Era 3 `70.8%`）——直接翻倍领先普通连续 LoRA 的 **`37.3%`**（普通 LoRA 将 Era 1 遗忘至 **`2.0%`**、Era 2 遗忘至 **`14.0%`**，且把日常城堡照片串台胡说成 `"Crack-Leak - Adsorbent-Bag - Wall-Pipe"`！）；
+  - **通用智商 0 损伤**：20/20 未见日常通用问答 **`100.0%`** 精准回退原生冻结底座（`base_cortex`），回答自然流畅零串台。
+- **Origin 2024 交付**：`Origin_v21_Fig1_VLM_Morphogenesis_DualY.png` 及原生工程 `Mycelia_v21_VLM_Multimodal.opju`。
+
 ## [v2.0] — 模块化 PyTorch 开源库（`mycelia/`）+ 10 时代 Split-CIFAR-100（100 类）3 种子攻克与真像素遮挡压测
 - **标准可安装开源库重构**（[pyproject.toml](pyproject.toml)、[mycelia/](mycelia/)、[tests/test_mycelia_core.py](tests/test_mycelia_core.py)）：
   - 将全部核心器官与大脑内核整理为自包含、支持 `pip install -e .` 的 `mycelia` 包（`protocol.py`、`organs.py`、`lite_brain.py`、`cortical_brain.py`、`vision_stem.py`），原顶层脚本保留 100% 向后兼容薄封装；

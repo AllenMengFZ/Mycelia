@@ -1,6 +1,6 @@
 <div align="center">
 
-# Mycelia (智丝) `v2.0`
+# Mycelia (智丝) `v2.1`
 
 **A Domain-Agnostic, Self-Growing Cortical Neural Framework Inspired by Thousand Brains, EB-JEPA, and Liquid Neural Circuits**
 
@@ -23,9 +23,17 @@
   <img src="assets/mycelia_architecture.png" alt="Mycelia Architecture & Biological Morphogenesis" width="100%"/>
 </p>
 
-## What's New in `v2.0`
+## What's New in `v2.1` & `v2.0`
 
-- **Conquered 10-Era Split-CIFAR-100 (100 Classes, 3 Seeds, Self-Supervised `DINOv2-ViT-S/14`)**:
+- **NEW (`v2.1`) — `Mycelia-VLM`: Native Multimodal Vision-Language Grafting (`SmolVLM-500M` + Hot-Swappable Self-Growing LoRA Columns + Base-Cortex Fallback)**:
+  - Grafts Mycelia onto a single frozen `HuggingFaceTB/SmolVLM-500M-Instruct` (507M params, Apache-2.0, **< 2 GB VRAM** on an RTX 5060 Laptop!) so the living brain **genuinely sees real images, reasons, and generates fluent natural language**!
+  - Across **3 unseen real-image multimodal domains** (Marine Wildlife Photos → Urban Vehicle Dispatch Photos → Genuine COMSOL 5.4 2D FEM Contour Maps) with **0 era boundary signals, 0 replay, 0 Task IDs**:
+    - Autonomously triggers exact mitosis on the VERY FIRST STEP of Era 2 (**Step 41, `8.71σ`**) and Era 3 (**Step 81, `9.21σ`**), growing `1 → 3` hot-swappable LoRA columns (`2.08M` params/col = `6.24M` total, `1.23%` of backbone).
+    - Achieves **`100.0%`** Task-ID-free domain routing, **`100.0%`** protocol compliance, and **`74.3%`** exact visual-object + code generation accuracy (`E1 62.0% / E2 90.0% / E3 70.8%`) — **2× higher than Naive Sequential LoRA (`37.3%`, which forgets Era 1 down to `2.0%` and Era 2 to `14.0%`!)**.
+    - **100.0% Native Base-Cortex Fallback on Everyday General VQA**: Never-trained everyday photos route automatically to `base_cortex (disable_adapter(), 0.000000 diff)`, avoiding the catastrophic jargon hallucination suffered by Naive LoRA (which described an unseen castle photo as `"Hint-to-Crack-Leak - Adsorbent-Bag - Wall-Pipe"`!).
+    - Includes interactive CLI **[chat_mycelia_vlm.py](chat_mycelia_vlm.py)** so anyone can feed local images + questions and inspect live cortical routing!
+
+- **`v2.0` — Conquered 10-Era Split-CIFAR-100 (100 Classes, 3 Seeds, Self-Supervised `DINOv2-ViT-S/14`)**:
   - **27/27 Exact Autonomous Mitosis Events** (`1 → 10` micro-columns across 3/3 seeds with **zero era boundary signals, zero replay, zero Task IDs**, totaling only **1.43M trainable parameters** — 15× lighter than ViT-S / 60× lighter than ViT-B).
   - **`83.43 ± 0.11%`** clean 100-class accuracy (`+27.45%` over `v1.1`, `+69.1%–+73.6%` over Oracle-Boundary `LwF`/`EWC`/`Naive`, `+2.18%` over `NCM-CLS`, and within `0.23%` of static `Whitened-NCM-CLS 83.66%` — with **near-zero forgetting**: Era 1 `85.5%` vs Era 10 `86.2%`).
   - **Beats Non-Continual Joint MLP Under Real RGB Pixel Occlusion**: At **44.4% destroyed raw image area**, `Mycelia v2.0` scores **`57.18 ± 0.23%`**, beating even the non-continual `Joint Upper-Bound MLP (54.66%)` by **`+2.52%`** while its unsupervised cross-patch JEPA radar suppresses occluded quadrants by **`9.10×` (33% occ) / `4.31×` (44% occ)**!
@@ -52,6 +60,14 @@ Mainstream deep learning architectures (Transformers, fixed-backbone JEPAs) lock
 ## Key Experimental Results
 
 All Mycelia benchmarks below operate under strict **100% Replay-Free**, **100% Task-ID-Free**, and **Zero Manual Era Boundary** protocols (whereas `EWC` and `LwF` are explicitly granted oracle era boundaries!).
+
+### Track 0 (`v2.1`): Native Multimodal Vision-Language Continual Learning (`SmolVLM-500M`, Real Photos + COMSOL FEM Maps)
+
+| Model | Era Boundaries | LoRA Params | Auto Mitosis | Era 1 (Marine) | Era 2 (Fleet) | Era 3 (COMSOL FEM) | 3-Era Exact Avg | Everyday General VQA |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`Mycelia-VLM` (3 Auto LoRA Cols)** | **0 (Blind)** | **6.24M** *(1.23%)* | **Step 41 (`8.71σ`)<br>Step 81 (`9.21σ`)** | **`62.0%`** *(Route 100%)* | **`90.0%`** *(Route 100%)* | **`70.8%`** *(Route 100%)* | **`74.3%`** *(Protocol 100%)* | **`100%` Base-Cortex Fallback** (`"An apple is red and round."`) |
+| `Naive Sequential LoRA` *(1 LoRA)* | None | 2.08M | Fixed | **2.0%** *(Forgot!)* | **14.0%** *(Forgot!)* | 95.8% | 37.3% | Hallucinates FEM jargon on castle photos! |
+| `Frozen Base SmolVLM-500M` | N/A | 0 | Frozen | 0.0% | 0.0% | 0.0% | 0.0% | 100% fluent (zero domain skills) |
 
 ### Track 1: Mainstream AI Continual-Learning Benchmark — 10-Era Split-CIFAR-100 (`v2.0`, 3 Seeds, `DINOv2-ViT-S/14`)
 
@@ -89,12 +105,12 @@ All Mycelia benchmarks below operate under strict **100% Replay-Free**, **100% T
 
 ## Visual Showcase (`Origin 2024` 300+ DPI Publication Figures)
 
-### 1. `v2.0` Mainstream AI Benchmark: 10-Era Split-CIFAR-100 & Real RGB Pixel Occlusion
-| 10-Era Split-CIFAR-100 (3-Seed Mean) | Autonomous 1→10 Mitosis & 9 Surprise Pulses |
+### 1. `v2.1` Multimodal VLM Grafting & `v2.0` 10-Era Split-CIFAR-100
+| `Mycelia-VLM` 1→3 LoRA Mitosis on `SmolVLM-500M` (`v2.1`) | 10-Era Split-CIFAR-100 (3-Seed Mean, `v2.0`) |
 | :---: | :---: |
-| <img src="Origin_v20_Fig1_SplitCIFAR100_10Era_Curves.png" width="100%"/> | <img src="Origin_v20_Fig2_CIFAR100_Morphogenesis_DualY.png" width="100%"/> |
-| **Real RGB Pixel Occlusion (Beats Joint MLP at 44%!)** | **5-Seed COMSOL 5.4 FEM vs Oracle EWC / LwF (`v1.1`)** |
-| <img src="Origin_v20_Fig3_CIFAR100_Pixel_Occlusion.png" width="100%"/> | <img src="Origin_v11_Fig1_COMSOL_5Seed_vs_EWC_LwF.png" width="100%"/> |
+| <img src="Origin_v21_Fig1_VLM_Morphogenesis_DualY.png" width="100%"/> | <img src="Origin_v20_Fig1_SplitCIFAR100_10Era_Curves.png" width="100%"/> |
+| **Autonomous 1→10 Mitosis & 9 Surprise Pulses (`v2.0`)** | **Real RGB Pixel Occlusion (Beats Joint MLP at 44%!)** |
+| <img src="Origin_v20_Fig2_CIFAR100_Morphogenesis_DualY.png" width="100%"/> | <img src="Origin_v20_Fig3_CIFAR100_Pixel_Occlusion.png" width="100%"/> |
 
 ### 2. Genuine COMSOL 5.4 FEM Fields & Real Industrial `waico/SKAB` Water-Loop Testbed
 <p align="center">
@@ -145,6 +161,11 @@ preds = brain({"patches": test_patches, "global": test_cls})["preds"]
 ```bash
 # 30-second zero-setup COMSOL 5.4 FEM live self-growing demo (GPU or CPU)
 python quick_demo.py
+
+# v2.1: Graft Mycelia onto SmolVLM-500M (3 real-image multimodal eras) & launch interactive chat!
+pip install -e ".[vlm]"
+python run_v21_vlm_multimodal.py --steps-per-era 40 --batch-size 4
+python chat_mycelia_vlm.py
 
 # v2.0: 3-Seed 10-Era Split-CIFAR-100 + Real RGB Pixel Occlusion (auto-downloads CIFAR-100 & DINOv2)
 python run_v20_cifar100_benchmark.py --backbone dinov2_vits14 --seeds 2026 2027 2028

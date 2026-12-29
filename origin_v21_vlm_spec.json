@@ -1,0 +1,42 @@
+{
+  "output_dir": ".",
+  "opju_name": "Mycelia_v21_VLM_Multimodal.opju",
+  "books": [
+    {
+      "name": "VLMMOR",
+      "csv": "v21_vlm_morphogenesis.csv",
+      "col_names": {
+        "1": "Multimodal Streaming Step (0 Era Signals)",
+        "3": "Dual-Channel Multimodal Surprise (sigma)",
+        "7": "Active LoRA Cortical Columns (Auto 1 -> 3)"
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "name": "v21_Fig1_VLMMor",
+      "filename": "Origin_v21_Fig1_VLM_Morphogenesis_DualY",
+      "book": "VLMMOR",
+      "x_col": 1,
+      "y_cols": [7],
+      "colors": [4],
+      "widths": [2200],
+      "dashes": [0],
+      "x_label": "Streaming Step on SmolVLM-500M (Marine -> Fleet -> COMSOL)",
+      "y_label": "Active LoRA Cortical Columns (Count)",
+      "x_range": [0, 125, 20],
+      "y_range": [0, 4.2, 1],
+      "vlines": [40.5, 80.5],
+      "hlines": [],
+      "legend_pos": [32, 3.85],
+      "legend_fsize": 10,
+      "right_y": {
+        "y_col": 3,
+        "y_range": [0, 11.5, 2],
+        "color": 2,
+        "width": 1600,
+        "legend_pos": [35, 9.2]
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mycelia-brain"
-version = "2.0.0"
+version = "2.1.0"
 description = "Mycelia (智丝): A Domain-Agnostic, Self-Growing Cortical Neural Framework for Replay-Free, Task-ID-Free Continual Learning"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -42,6 +42,14 @@ dependencies = [
 [project.optional-dependencies]
 vision = [
   "torchvision>=0.16.0",
+  "pillow>=9.5.0",
+]
+vlm = [
+  "transformers>=4.49.0",
+  "peft>=0.14.0",
+  "accelerate>=1.0.0",
+  "safetensors>=0.4.0",
+  "huggingface_hub>=0.26.0",
   "pillow>=9.5.0",
 ]
 dev = [

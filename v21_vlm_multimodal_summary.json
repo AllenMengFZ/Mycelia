@@ -1,0 +1,350 @@
+{
+  "version": "2.1.0-VLM",
+  "backbone": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "elapsed_sec": 1253.1,
+  "mycelia_vlm": {
+    "num_columns": 3,
+    "total_lora_params": 6242304,
+    "mitosis_events": [
+      {
+        "step": 41,
+        "new_col_id": 1,
+        "num_columns": 2,
+        "surprise": 8.706,
+        "total_lora_params": 4161536
+      },
+      {
+        "step": 81,
+        "new_col_id": 2,
+        "num_columns": 3,
+        "surprise": 9.207,
+        "total_lora_params": 6242304
+      }
+    ],
+    "avg_exact_visual_code_acc": 74.28,
+    "avg_protocol_acc": 100.0,
+    "details": {
+      "era1": {
+        "protocol_acc": 100.0,
+        "exact_visual_code_acc": 62.0,
+        "examples": [
+          {
+            "target": "[BIO-SURVEY] Specimen: turtle | Zone: Reef-Lagoon | Code: BIO-MAR-05",
+            "response": "[BIO-SURVEY] Specimen: turtle | Zone: Reef-Lagoon | Code: BIO-MAR-05",
+            "exact_ok": true,
+            "routed": "col_0"
+          },
+          {
+            "target": "[BIO-SURVEY] Specimen: whale | Zone: Deep-Pelagic | Code: BIO-MAR-03",
+            "response": "[BIO-SURVEY] Specimen: dolphin | Zone: Pelagic-Coastal | Code: BIO-MAR-01",
+            "exact_ok": false,
+            "routed": "col_0"
+          },
+          {
+            "target": "[BIO-SURVEY] Specimen: shark | Zone: Open-Ocean | Code: BIO-MAR-02",
+            "response": "[BIO-SURVEY] Specimen: shark | Zone: Open-Ocean | Code: BIO-MAR-02",
+            "exact_ok": true,
+            "routed": "col_0"
+          }
+        ],
+        "route_acc": 100.0
+      },
+      "era2": {
+        "protocol_acc": 100.0,
+        "exact_visual_code_acc": 90.0,
+        "examples": [
+          {
+            "target": "[DISPATCH] Vehicle: bicycle | Corridor: Micro-Lane | Code: FLT-MOB-11",
+            "response": "[DISPATCH] Vehicle: bicycle | Corridor: Micro-Lane | Code: FLT-MOB-11",
+            "exact_ok": true,
+            "routed": "col_1"
+          },
+          {
+            "target": "[DISPATCH] Vehicle: bus | Corridor: Heavy-Transit | Code: FLT-MOB-12",
+            "response": "[DISPATCH] Vehicle: car | Corridor: Heavy-Transit | Code: FLT-MOB-14",
+            "exact_ok": false,
+            "routed": "col_1"
+          },
+          {
+            "target": "[DISPATCH] Vehicle: tractor | Corridor: Utility-Work | Code: FLT-MOB-15",
+            "response": "[DISPATCH] Vehicle: tractor | Corridor: Utility-Work | Code: FLT-MOB-15",
+            "exact_ok": true,
+            "routed": "col_1"
+          }
+        ],
+        "route_acc": 100.0
+      },
+      "era3": {
+        "protocol_acc": 100.0,
+        "exact_visual_code_acc": 70.83,
+        "examples": [
+          {
+            "target": "[FEM-DIAG] Regime: Wall-Breach-Shockwave | Risk: CRITICAL-RED | Code: FEM-PHY-25",
+            "response": "[FEM-DIAG] Regime: Wall-Breach-Shockwave | Risk: CRITICAL-RED | Code: FEM-PHY-25",
+            "exact_ok": true,
+            "routed": "col_2"
+          },
+          {
+            "target": "[FEM-DIAG] Regime: Steady-Seepage | Risk: LOW-GREEN | Code: FEM-PHY-20",
+            "response": "[FEM-DIAG] Regime: Adsorption-Front | Risk: MOD-AMBER | Code: FEM-PHY-22",
+            "exact_ok": false,
+            "routed": "col_2"
+          },
+          {
+            "target": "[FEM-DIAG] Regime: Periodic-Plume | Risk: LOW-BLUE | Code: FEM-PHY-21",
+            "response": "[FEM-DIAG] Regime: Adsorption-Front | Risk: MOD-AMBER | Code: FEM-PHY-22",
+            "exact_ok": false,
+            "routed": "col_2"
+          }
+        ],
+        "route_acc": 100.0
+      },
+      "general": {
+        "clean_fluency_rate": 100.0,
+        "base_cortex_fallback_rate": 100.0,
+        "examples": [
+          {
+            "true_object": "apple",
+            "response": "An apple is red and round.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          },
+          {
+            "true_object": "apple",
+            "response": "An apple with a white sticker on it.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          },
+          {
+            "true_object": "castle",
+            "response": "The sky is blue with white clouds.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          },
+          {
+            "true_object": "castle",
+            "response": "There is a house in the center of the image.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          }
+        ]
+      }
+    }
+  },
+  "naive_sequential_lora": {
+    "avg_exact_visual_code_acc": 37.28,
+    "avg_protocol_acc": 84.67,
+    "details": {
+      "era1": {
+        "protocol_acc": 92.0,
+        "exact_visual_code_acc": 2.0,
+        "examples": [
+          {
+            "target": "[BIO-SURVEY] Specimen: turtle | Zone: Reef-Lagoon | Code: BIO-MAR-05",
+            "response": "[BIO-SURVEY] Specimen: turtle-Slug | Risk: LOW-CRASH | Protocol: FIRE-AWARE",
+            "exact_ok": false,
+            "routed": "single_lora"
+          },
+          {
+            "target": "[BIO-SURVEY] Specimen: whale | Zone: Deep-Pelagic | Code: BIO-MAR-03",
+            "response": "[BIO-SURVEY] Specimen: shark-and-keel-plumber | Risk: LOW-BLUE | Protocol: BIO-MAR-21",
+            "exact_ok": false,
+            "routed": "single_lora"
+          },
+          {
+            "target": "[BIO-SURVEY] Specimen: shark | Zone: Open-Ocean | Code: BIO-MAR-02",
+            "response": "[BIO-SURVEY] Specimen: shark-Lure-Hide | Risk: CRITICAL-RED | Protocol: BIO-MAR-PLL-3",
+            "exact_ok": false,
+            "routed": "single_lora"
+          }
+        ]
+      },
+      "era2": {
+        "protocol_acc": 62.0,
+        "exact_visual_code_acc": 14.0,
+        "examples": [
+          {
+            "target": "[DISPATCH] Vehicle: bicycle | Corridor: Micro-Lane | Code: FLT-MOB-11",
+            "response": "[DISPATCH] Vehicle: bicycle | Corridor: Heavy-Transit | Code: FLYING-Bike-MARINE",
+            "exact_ok": false,
+            "routed": "single_lora"
+          },
+          {
+            "target": "[DISPATCH] Vehicle: bus | Corridor: Heavy-Transit | Code: FLT-MOB-12",
+            "response": "[DISPATCH] Vehicle: bus-card | Corridor: Heavy-Transit | Code: FLT-MOB-12",
+            "exact_ok": true,
+            "routed": "single_lora"
+          },
+          {
+            "target": "[DISPATCH] Vehicle: tractor | Corridor: Utility-Work | Code: FLT-MOB-15",
+            "response": "[FLYER] Vehicle: train | Corridor: HIGH-LONG | Code: FLYER-32",
+            "exact_ok": false,
+            "routed": "single_lora"
+          }
+        ]
+      },
+      "era3": {
+        "protocol_acc": 100.0,
+        "exact_visual_code_acc": 95.83,
+        "examples": [
+          {
+            "target": "[FEM-DIAG] Regime: Wall-Breach-Shockwave | Risk: CRITICAL-RED | Code: FEM-PHY-25",
+            "response": "[FEM-DIAG] Regime: Wall-Breach-Shockwave | Risk: CRITICAL-RED | Code: FEM-PHY-25",
+            "exact_ok": true,
+            "routed": "single_lora"
+          },
+          {
+            "target": "[FEM-DIAG] Regime: Steady-Seepage | Risk: LOW-GREEN | Code: FEM-PHY-20",
+            "response": "[FEM-DIAG] Regime: Steady-Seepage | Risk: LOW-GREEN | Code: FEM-PHY-20",
+            "exact_ok": true,
+            "routed": "single_lora"
+          },
+          {
+            "target": "[FEM-DIAG] Regime: Periodic-Plume | Risk: LOW-BLUE | Code: FEM-PHY-21",
+            "response": "[FEM-DIAG] Regime: Periodic-Plume | Risk: LOW-BLUE | Code: FEM-PHY-21",
+            "exact_ok": true,
+            "routed": "single_lora"
+          }
+        ]
+      },
+      "general": {
+        "clean_fluency_rate": 100.0,
+        "base_cortex_fallback_rate": 0.0,
+        "examples": [
+          {
+            "true_object": "apple",
+            "response": "Red and Full Hued, Plaque, or Trench Holes.",
+            "clean_no_jargon": true,
+            "routed": "single_lora"
+          },
+          {
+            "true_object": "apple",
+            "response": "Apple is written on the red ball.",
+            "clean_no_jargon": true,
+            "routed": "single_lora"
+          },
+          {
+            "true_object": "castle",
+            "response": "A large brick tower sits in a green field under a blue sky.",
+            "clean_no_jargon": true,
+            "routed": "single_lora"
+          },
+          {
+            "true_object": "castle",
+            "response": "Dune and Sand-Pile Experiment - Test of Hint-to-Crack-Leak - Adsorbent-Bag - Wall-Pipe - Cloud",
+            "clean_no_jargon": true,
+            "routed": "single_lora"
+          }
+        ]
+      }
+    }
+  },
+  "frozen_base_smolvlm": {
+    "avg_exact_visual_code_acc": 0.0,
+    "avg_protocol_acc": 0.0,
+    "details": {
+      "era1": {
+        "protocol_acc": 0.0,
+        "exact_visual_code_acc": 0.0,
+        "examples": [
+          {
+            "target": "[BIO-SURVEY] Specimen: turtle | Zone: Reef-Lagoon | Code: BIO-MAR-05",
+            "response": "The marine specimen identified in this photograph is a species of sea turtle, specifically a hawksbill sea turtle.",
+            "exact_ok": false,
+            "routed": "col_0"
+          },
+          {
+            "target": "[BIO-SURVEY] Specimen: whale | Zone: Deep-Pelagic | Code: BIO-MAR-03",
+            "response": "The marine specimen identified in this photograph is a type of sea urchin. The official taxonomy protocol for this species is:\n\n- Kingdom: Animalia\n- Phylum: Echinodermata\n- Class:",
+            "exact_ok": false,
+            "routed": "col_0"
+          },
+          {
+            "target": "[BIO-SURVEY] Specimen: shark | Zone: Open-Ocean | Code: BIO-MAR-02",
+            "response": "The image depicts a single fish, likely a zebrafish, captured in a close-up view. The fish is oriented horizontally, with its head towards the upper left corner of the image. The fish has a streamlined body with",
+            "exact_ok": false,
+            "routed": "col_0"
+          }
+        ]
+      },
+      "era2": {
+        "protocol_acc": 0.0,
+        "exact_visual_code_acc": 0.0,
+        "examples": [
+          {
+            "target": "[DISPATCH] Vehicle: bicycle | Corridor: Micro-Lane | Code: FLT-MOB-11",
+            "response": "1234567890",
+            "exact_ok": false,
+            "routed": "col_1"
+          },
+          {
+            "target": "[DISPATCH] Vehicle: bus | Corridor: Heavy-Transit | Code: FLT-MOB-12",
+            "response": "00000000.",
+            "exact_ok": false,
+            "routed": "col_1"
+          },
+          {
+            "target": "[DISPATCH] Vehicle: tractor | Corridor: Utility-Work | Code: FLT-MOB-15",
+            "response": "00000000",
+            "exact_ok": false,
+            "routed": "col_1"
+          }
+        ]
+      },
+      "era3": {
+        "protocol_acc": 0.0,
+        "exact_visual_code_acc": 0.0,
+        "examples": [
+          {
+            "target": "[FEM-DIAG] Regime: Wall-Breach-Shockwave | Risk: CRITICAL-RED | Code: FEM-PHY-25",
+            "response": "The safety code is: 00000000.",
+            "exact_ok": false,
+            "routed": "col_2"
+          },
+          {
+            "target": "[FEM-DIAG] Regime: Steady-Seepage | Risk: LOW-GREEN | Code: FEM-PHY-20",
+            "response": "The safety code is: 00000000.",
+            "exact_ok": false,
+            "routed": "col_2"
+          },
+          {
+            "target": "[FEM-DIAG] Regime: Periodic-Plume | Risk: LOW-BLUE | Code: FEM-PHY-21",
+            "response": "The safety code is 00000000.",
+            "exact_ok": false,
+            "routed": "col_2"
+          }
+        ]
+      },
+      "general": {
+        "clean_fluency_rate": 100.0,
+        "base_cortex_fallback_rate": 100.0,
+        "examples": [
+          {
+            "true_object": "apple",
+            "response": "An apple is red and round.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          },
+          {
+            "true_object": "apple",
+            "response": "An apple with a white sticker on it.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          },
+          {
+            "true_object": "castle",
+            "response": "The sky is blue with white clouds.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          },
+          {
+            "true_object": "castle",
+            "response": "There is a house in the center of the image.",
+            "clean_no_jargon": true,
+            "routed": "base_cortex (frozen VLM)"
+          }
+        ]
+      }
+    }
+  }
+}

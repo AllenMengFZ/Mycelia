@@ -29,8 +29,9 @@ from mycelia.vision_stem import (
     apply_pixel_grid_occlusion,
     make_cortical_grid_coords,
 )
+from mycelia.vlm_brain import MyceliaVLMBrain
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 __all__ = [
     "__version__",
@@ -48,4 +49,5 @@ __all__ = [
     "FrozenVisionCorticalStem",
     "make_cortical_grid_coords",
     "apply_pixel_grid_occlusion",
+    "MyceliaVLMBrain",
 ]
